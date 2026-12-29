@@ -18,6 +18,7 @@ img,canvas{display:block;max-width:100%}
 .here{background:none!important}
 .js img[style*="--soft"]:not(.here){object-position:-300vw 0!important}
 .js .fade:not(.here){opacity:0}
+.js:not(.lettered) .with-type{visibility:hidden}
 button,a,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,a{cursor:pointer}
 a{text-decoration:none}

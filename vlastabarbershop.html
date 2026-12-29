@@ -4,6 +4,9 @@
 <meta charset="utf-8"/>
 <script id="nacitani">
 document.documentElement.classList.add('js');
+// Ozdoby kolem nápisů počkají na písmo, nejdéle tři vteřiny.
+Promise.race([document.fonts.load('900 1em Sofia'), new Promise(done => setTimeout(done, 3000))]).catch(() => {})
+  .then(() => document.documentElement.classList.add('lettered'));
 for (const type of ['load', 'error']) document.addEventListener(type, async ({target: image}) => {
   if (image.tagName !== 'IMG' || image.classList.contains('here')) return;
   const soft = image.style.getPropertyValue('--soft');
@@ -43,13 +46,13 @@ for (const type of ['load', 'error']) document.addEventListener(type, async ({ta
   <img style="--soft:url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBQCdASogABQAPl0kj0UjoiGYBgA4BcS0gAAw4SXL0WVUNvISZHddwlArX8rlZ3YAAP7+i+eFyQq8S5mNG6xxC3pmYW9rgP31q/dURnCK+vt0Z2yb3LqceNNBrHtXzj/3gd2H5NadtHelBTT5ZFFTNUTx0qjbhea//1nMo4aRzSqXK0Oqgl3qb2zt0nsVM2hfuOLuh0UP7T0YZbbdxPjnAA2K3zj7NflxoAAA)" class="room" src="assets/foto/reportaz-salon.webp" srcset="assets/foto/reportaz-salon-720.webp 720w, assets/foto/reportaz-salon.webp 2400w" sizes="(width &lt; 761px) 90vw, 109vw" width="2400" height="1467" alt="">
   <img style="--soft:url(data:image/webp;base64,UklGRgADAABXRUJQVlA4WAoAAAAQAAAAFwAAHwAAQUxQSHcBAAANkG7bmiFJN9S2bdv43f3cPbZt20wFvhhkZOEJImICUIW8VtmUylAzudD98/pjXRLvPRxN5Zujd1SKGOhzaOx/+6qk+pEI4LWkfSmqNQXoJwRKTT60dMB8qmUl6U8Nrfj4qhUle4MaevtDlsJlU/0PYm3D0fuECrDG3pFRfAYbO2i6ffOzDXXurdR9SQioG10d/X72kc5TC5u/CbmieXo1PvGO/hP9S588wrJ74evdDGANAzOGUFQM9jz5DjRs7vxKULxl4qupf9+7KwglqoHmruTWeLNBqbxz/uOJOuVdSWhbenSLf0WLN7WimOqq//yzUb+JZG9NyEe2oUYYy+n83aV9gfDPcy/mFuWXVry/2b/ThLD/eOGFGWiqaUbWOfnldwH92opHV3Q7R20j+5GxHO/sjze9LPlgADirjaW8j/e/DNYCHgCyJI6zPOiXkUIwiaPfaR7vmaU4lMa/4tTloH54kBIKxZEOQPU0c+Q7rTODIFOSBQAAVlA4IGIBAAAwBwCdASoYACAAPmEqkEYkIqGhKAqogAwJaQATjPn9PFW4DuZ799QMnRTRgU0kzrN17qMe08Fg+fo3twHXpbPTVQAA/v98gdLaqJTezj2e8JZKfQTMAcvyxeINBYqD5uLzFO43rP1ymTQ1RH7hsn1XaC3QpYchJm3b1y7KrMc6SfYnrsv3yX9NiG+L1TERZNhQVoL1Npp/V/Q6GFianyMCT6W7ypjvGKqP9X8bGofJnhdI5vSq7/tSOLBrsn2Txj/pYf9ppst34qt6nBLw31rvmkNfIg1ezOKQP5ct6W7wiApxmD+AoSQw7NE0PHKgcVgvRtRWskL8MOCQzLNnUWQ6QgZI55Af3f0N+IV0IgEuSiEqh7uKuntm2ojawSCgdXh+5dSpeWohoiNYsYkvU74hoviResL1Up/RvM2GrOTLjfIu6TN6xFyvZuqJudT6/1Brv53U9AMhjZsrlbEXh1igAAA=)" class="men" src="assets/foto/reportaz-dva.webp" srcset="assets/foto/reportaz-dva-720.webp 720w, assets/foto/reportaz-dva.webp 1080w" sizes="(width &lt; 761px) 69vw, 41vw" width="1080" height="1439" alt="Holič s fénem a hřebenem za usměvavým zákazníkem s upraveným vousem" fetchpriority="high">
  </div>
- <p class="location">
+ <p class="location with-type">
   <a href="#kontakt">Na Harfě 916/9a, Praha 9</a>
   <a class="today js-late" href="#kontakt">Po–Pá 10:00–19:00, So 11:00–17:00</a>
  </p>
  <h1 aria-label="Barbershop Vlasta">
   <svg aria-hidden="true" viewBox="0 0 441 67"><text x="-3" y="66" textLength="446" lengthAdjust="spacingAndGlyphs">BARBERSHOP</text></svg>
-  <img class="fade" src="assets/foto/vlasta-knir.webp" width="271" height="69" alt="">
+  <img class="with-type" src="assets/foto/vlasta-knir.webp" width="271" height="69" alt="">
   <svg aria-hidden="true" viewBox="0 0 253 67"><text x="0" y="66" textLength="253" lengthAdjust="spacingAndGlyphs">VLASTA</text></svg>
  </h1>
 </section>

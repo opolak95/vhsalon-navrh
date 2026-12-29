@@ -4,6 +4,9 @@
 <meta charset="utf-8"/>
 <script id="nacitani">
 document.documentElement.classList.add('js');
+// Ozdoby kolem nápisů počkají na písmo, nejdéle tři vteřiny.
+Promise.race([document.fonts.load('900 1em Sofia'), new Promise(done => setTimeout(done, 3000))]).catch(() => {})
+  .then(() => document.documentElement.classList.add('lettered'));
 for (const type of ['load', 'error']) document.addEventListener(type, async ({target: image}) => {
   if (image.tagName !== 'IMG' || image.classList.contains('here')) return;
   const soft = image.style.getPropertyValue('--soft');
@@ -41,7 +44,7 @@ for (const type of ['load', 'error']) document.addEventListener(type, async ({ta
 <main id="obsah">
 <section class="film" id="salony">
  <div class="stage">
-  <div class="reel"><picture><source media="(width > 760px)" srcset="assets/film/uvod/siroky/posun-000.webp"><img style="--soft:url(data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBACdASoaACAAPmEqj0WkIqEYDAQAQAYEoAATbg24Ern/H5J6meRpW4onsYAA/voYfawp/qsh+7/6qp6/G0auma2+UlYDjv7J9qh/o5+HtluDsFZkwBXreGpcqMyuQhP3sNlup85914h4uIqCrvD/bXtsm22gG1Y6Z4YLrufsxpL7QTiBp2S1nNp+ZI6RC+cb2bm0CrktRKfwLEh01VLeTX7+FeMvvKtdiUKreV2HB13gAAA=)" src="assets/film/uvod/vyska/posun-000.webp" alt="" fetchpriority="high"></picture><canvas aria-hidden="true" hidden></canvas></div>
+  <div class="reel"><picture><source media="(width > 760px)" srcset="assets/film/uvod/siroky/posun-000.webp"><img style="--soft:url(data:image/webp;base64,UklGRmYDAABXRUJQVlA4TFoDAAAvGcAHAL8HOZIkRVJk98zuMaP+at3vfszUXZWlBiRJkhQ5mVXduytmXWV6lr7ON2ZWQ1XCkW27bfPeBwjBuYsL8P5X416lSkYF/P/f/Mfdzf+EcyRzEFMyMSpEleJBOaFANaTqw8wQY1BKchgF/D9YsCL579mCApKQgIBJE5RSJhCARCAEgCAAA0UQ0YgEQSAEmAggGEAICtAIgCAAEQgQBCCCgZBytiACCFXAaAyhV6OHwhV0omgYyZBgpZLYQnYoI+CQEMYIJcGkCnQQBGrVC5jJXI3vhkaOUHAQoJmAxIFfiHQDQROSRXHoHYwilFq9sQsZRhROIV2HaQwuwU2mKOSqmS7TspmD8I2YavHglGiChWwUEjigF6uB8evNJQV+KfZ4ElEs0TBJoKTprVi2pHi3U5o2Ki27ttr9Qvb7g07oMuQ/OmjUi2aVNfnPgxWYkxbm9PiuuVmXqdvD/L+J9d12zYR/2C5cPyq+7eAh/+HqV0a9e/53eThrixA+7NWu/psdl9v6bevVqjdn5cV2UexGV5N2slvWuq1BK/RyLrb08LxqAf8Sw2Wa6rIQxKvplGpquPFnZlZHy+bez7i9yPXNw/cJj5M/nOXvq+ik/FMhlsR3qNHM7vDd5+fDxdlid7t784u9A4r1q1i76Z7Cw+whfiSWN2bKIQcvn85PG0iQJNu0Ldu2bV7st59t27Zt27Zt89u2bdt/COvEG0FE/ycAH3AddUSQroK7nyYx8rcWE6NNLhoRILdUnJCZEXCJAKp3aX1cYV1KqAyMHFmQn13zrCjegwIiRT1pePrieUmyjz5Ib6Gl/c2H90MjrgikMd/R9fZd3wM3WQxWmuudHb9nxSGqBZO+fd2Ck4WGVYwMQpI8TOcZ6M/x2ZFAhmZnLzCePnliMxCBSOZnTh0/un9kxxZmLHDs8Pff3/a2pTBYYv3Qjz9/v+6uqsNENv7//PXv0/BdA5jQ1pfPH5sGZ25SQcjmYWNza2f/xBUMJl2efvm6rXvyhiIBVwde9UzdtxbXBiG1a2OjdyzZ2UxJIG2XkCBuZlo6LmGYuv/ySrAgL/+arw4I2aeWP85NT8sKg2HVmMqqitrqJCcqDDnH5uSVPfKkYgINHCLCvRx1MaEkZRUqJhrhgwg=);--soft-wide:url(data:image/webp;base64,UklGRrIBAABXRUJQVlA4TKUBAAAvH0AEAG/jILZtVTlX/sdJRH0iUMJd73vn1IAj27aqaJ+HO4Q2BOY/EjKKkNS1+5rDAGzTRopLY7pl7++GnVLmSvMf28NvPYEhRiEcGEYHOViCigB5A5AYBpEBkkHmBBQAMgACYCAxAAIDAEHAEsh+msmolVgX1HZ0wAeEKEjaMIwd+fsBmUCFVM5baNBcwUcULJCEBGKxyM0muVrVHjGpl/kvtMuGD2AFdKWz+Pqk/3awUCE95c+KYWNX1N383/LPs2c+DJ/SGBW5veNQ1vsYxH/r8830fYfT0WS3WK8he7b/NG6vyWb4NXZDX8zi9BG31mlQWJ0r1r/LKLGSYSoRYu0wnZR2x79mM0CMZNu09Wwb59m2bds2///5Z/Br7wwi+j8BBFgl5sgIptxdrlgMCFpns9P2SxCUgcHvX8ulgxN8Z8vF3a2F433Gk2eIS+CltjQ9w1QjMCjZXN5uhDMVzrvt0aGDY532h82FTcB11tt6NfxRwGnCo/n0FSXw/ODjHYmJEOLVIo1qNiIk6r1rzSdHEJa6/UZKi6DneLxJJUHVkv8CAA==)" src="assets/film/uvod/vyska/posun-000.webp" alt="" fetchpriority="high"></picture><canvas aria-hidden="true" hidden></canvas></div>
   <h1>Vyberte si salon</h1>
   <div class="choices">
     <a class="lane red" href="barbershop7.html#vyloha"><span>Barbershop 7</span><small>Říčany · OC Lihovar</small></a>

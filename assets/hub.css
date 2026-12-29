@@ -101,3 +101,4 @@
 
 /* Sloup se ukáže až na místě, které mu vyměří skript. */
 .js body:not(.laid) .reel img{visibility:hidden}
+@media(min-width:761px){.reel img:not(.here){background-image:var(--soft-wide)}}

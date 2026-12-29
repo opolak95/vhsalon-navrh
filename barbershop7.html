@@ -4,6 +4,9 @@
 <meta charset="utf-8"/>
 <script id="nacitani">
 document.documentElement.classList.add('js');
+// Ozdoby kolem nápisů počkají na písmo, nejdéle tři vteřiny.
+Promise.race([document.fonts.load('900 1em Sofia'), new Promise(done => setTimeout(done, 3000))]).catch(() => {})
+  .then(() => document.documentElement.classList.add('lettered'));
 for (const type of ['load', 'error']) document.addEventListener(type, async ({target: image}) => {
   if (image.tagName !== 'IMG' || image.classList.contains('here')) return;
   const soft = image.style.getPropertyValue('--soft');
@@ -43,7 +46,7 @@ for (const type of ['load', 'error']) document.addEventListener(type, async ({ta
 <section class="steam" id="vyloha">
  <div class="sign">
   <h1><img class="fade" src="assets/loga/b7-napis.svg" width="1304" height="160" alt="Barbershop 7"></h1>
-  <p>OC Lihovar · Říčany</p>
+  <p class="with-type">OC Lihovar · Říčany</p>
   <img class="man fade" src="assets/loga/b7-tisk.svg" width="2110" height="2400" alt="">
  </div>
  <div class="window">
