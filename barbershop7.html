@@ -2,6 +2,19 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8"/>
+<script id="nacitani">
+document.documentElement.classList.add('js');
+for (const type of ['load', 'error']) document.addEventListener(type, async ({target: image}) => {
+  if (image.tagName !== 'IMG' || image.classList.contains('here')) return;
+  const soft = image.style.getPropertyValue('--soft');
+  if (type === 'error' && soft) return; // Nestažená fotka nechá na místě aspoň náhled.
+  await image.decode().catch(() => {});
+  image.classList.add('here');
+  // Fotka z mezipaměti, která stihla první vykreslení, se nijak neanimuje.
+  if (!performance.getEntriesByType('paint').length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  image.animate(soft ? [{filter: 'blur(9px)'}, {filter: 'blur(0)'}] : [{opacity: 0}, {opacity: 1}], {duration: 320, easing: 'ease-out'});
+}, true);
+</script>
 <meta name="robots" content="noindex, nofollow">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="no-referrer" name="referrer"/>
@@ -12,6 +25,7 @@
  <link rel="preload" href="assets/pisma/sofia.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="assets/pisma/zilla.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="assets/foto/mlha.webp" as="image">
+ <link rel="preload" href="assets/loga/b7-tisk.svg" as="image" fetchpriority="high">
  <link rel="stylesheet" href="assets/salon.css">
  <link rel="stylesheet" href="assets/b7.css">
  <script src="assets/salon.js" defer></script>
@@ -20,7 +34,7 @@
 </head>
 <body class="b7" id="nahoru">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
-<header class="mast">
+<header class="mast at-top">
  <div class="marks"><a href="index.html" class="brand" aria-label="VH Salon – výběr salonu">VH Salon</a><a class="face" href="#nahoru" aria-label="Barbershop 7 – začátek stránky"></a></div>
  <nav aria-label="Na stránce"><a href="#cenik">Ceník</a><a href="#ukazky">Ukázky</a><a href="#kontakt">Kudy k nám</a></nav>
  <div class="actions"><a class="phone" aria-label="Zavolat do salonu" href="tel:+420722715377"><svg width="22" height="22" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.2 2c1.5-.85 2.26-.2 2.9 1.08l1.42 3.19c.56 1.25.4 1.82-.23 2.53l-1.42 1.46a15 15 0 0 0 5.94 5.94l1.5-1.43c.65-.67 1.38-.72 2.25-.36l3.48 1.53c1.29.55 1.46 1.6.84 2.93l-1.05 1.88C9.92 20.25 3.81 14.19 2.16 7.07 1.7 5.12 3.11 3.19 5.2 2Z"/></svg><span>+420 722 715 377</span></a><a class="btn" href="https://noona.app/cs/barbershopricany7" target="_blank" rel="noopener noreferrer">Rezervovat<span class="long"> online</span></a></div>
@@ -28,12 +42,12 @@
 <main id="obsah">
 <section class="steam" id="vyloha">
  <div class="sign">
-  <h1><img src="assets/loga/b7-napis.svg" width="1304" height="160" alt="Barbershop 7"></h1>
+  <h1><img class="fade" src="assets/loga/b7-napis.svg" width="1304" height="160" alt="Barbershop 7"></h1>
   <p>OC Lihovar · Říčany</p>
-  <img class="man" src="assets/loga/b7-tisk.svg" width="2110" height="2400" alt="">
+  <img class="man fade" src="assets/loga/b7-tisk.svg" width="2110" height="2400" alt="">
  </div>
  <div class="window">
-  <img width="1092" height="1440" src="assets/foto/lihovar.webp" srcset="assets/foto/lihovar-900.webp 900w, assets/foto/lihovar.webp 1092w" sizes="(width &lt; 761px) 110vw, 107vw" alt="Řada holičských křesel a vzorovaná podlaha Barbershopu 7 v Říčanech" fetchpriority="high">
+  <img style="--soft:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBQCdASoYACAAPmEiikUkIY39VCADAlnAAAuDdZO4KegmoRq8dQCuuB+0dVvvzUCdUAD++Oves/Hi9MOFCd2oNLfqYBnjIlLjbr+5u9powxpwfPT8Lah9j95bvD/Ypzo/YJno9Z3JShyMgSR2dqx66zL9Z7EaRe1+OX1Ixv1XLQHBLgqwAAAA)" width="1092" height="1440" src="assets/foto/lihovar.webp" srcset="assets/foto/lihovar-900.webp 900w, assets/foto/lihovar.webp 1092w" sizes="(width &lt; 761px) 110vw, 107vw" alt="Řada holičských křesel a vzorovaná podlaha Barbershopu 7 v Říčanech" fetchpriority="high">
   <canvas aria-hidden="true" hidden></canvas>
  </div>
 </section>
@@ -49,10 +63,10 @@
 </section>
 <section class="work" id="ukazky">
  <h2>Z našich křesel</h2>
- <div class="crops"><i class="team"><img width="1080" height="1440" src="assets/foto/parta.webp" srcset="assets/foto/parta-720.webp 720w, assets/foto/parta.webp 1080w" sizes="(width &lt; 761px) 96vw, 44vw" alt="Tři holiči při práci u zrcadel Barbershopu 7" loading="lazy"></i><i class="slick"><img width="640" height="1136" src="assets/foto/britva.webp" alt="Dozadu uhlazený střih s vyholeným bokem" loading="lazy"></i><i class="curls"><img width="640" height="1136" src="assets/foto/kudrny.webp" srcset="assets/foto/kudrny-720.webp 720w, assets/foto/kudrny.webp 941w" sizes="(width &lt; 761px) 40vw, 26vw" alt="Delší kudrnaté vlasy a upravené vousy" loading="lazy"></i><i class="line"><img width="640" height="1136" src="assets/foto/krivka.webp" srcset="assets/foto/krivka-720.webp 720w, assets/foto/krivka.webp 941w" sizes="(width &lt; 761px) 33vw, 20vw" alt="Vyholená linka v krátkých vlasech" loading="lazy"></i></div>
+ <div class="crops"><i class="team"><img style="--soft:url(data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAADwBQCdASoYACAAPmEqkkYkIqGhKAqogAwJaQARF8IJQsfo/xsBE24lH8qOZzy4Px1t/Kj2wNNVAADbXqYR9L9xM5rNAezg2XsLmwGCSgLpZ75iAM2qV99NovCFxBUr1zAFbuUFOkkkk+7x+3gVM65W1EVI896F4P2xUpyjfMBvWnC1OQ6luPQn33bznjGgcPtLeff27M5EsOLTOVn9FFInNga5LmjNB9Xk9k5+16HVKpOrdQra7ab6dpuEZat/KjSKTJsD5S3M5RwnQbOuOOpIERXHOVqMgsgAu/nuj/T1Azg/3dNTLYSf8VjLCr5nEv5/0NNVJ/0FZ1iv5OW5veBGP4Csqll4AAA=)" width="1080" height="1440" src="assets/foto/parta.webp" srcset="assets/foto/parta-720.webp 720w, assets/foto/parta.webp 1080w" sizes="(width &lt; 761px) 96vw, 44vw" alt="Tři holiči při práci u zrcadel Barbershopu 7" loading="lazy"></i><i class="slick"><img style="--soft:url(data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAQBgCdASoSACAAPl0mjUUjoiEYBgA4BcSygFiPb4GoL3wLD+Bd9SA/HqqyaG+NglHeb9pYSo4fMLwA/u0io335TXgObjEw9I7huwBIGzrOfsUFMvldHsfmBhOC9SdU9X39QIE2T/179Ye1y5Vryc9qPCpLL26uipDA6ephO1D9of4H7LcSEyaLGxVsgDtUlhi7UAJSt7vE6FGUoLp01iqIvlszi9DYt2lPFBJkcL42LgLycy/AxySceXBNHKR7AXRGxiaCZRdqEQlZiNuqB2PIhEB0ccZI3FktKsIxQAA=)" width="640" height="1136" src="assets/foto/britva.webp" alt="Dozadu uhlazený střih s vyholeným bokem" loading="lazy"></i><i class="curls"><img style="--soft:url(data:image/webp;base64,UklGRioBAABXRUJQVlA4IB4BAAAwBgCdASoSACAAPmEokEUkIqGYBABABgSxgE6QSifVBXJr+ASUzshErPqk/loal5JB1VzUfLtX0rgAAP7wG9j0znvL9TJED+4elquaJno+BJiqv67GCZdThVskeTtMden/KVnj4zPjWPhJT06Eh9UzwpqVnu3oU3P+svw9xf/ddh4ATUMyPI/NbBT/w34mGZtEEKPJ1/LPR07Y57c2Qg72FT8moSAlt08tfQD740nqSaYpZRCfnHVwQzTd8I6abd+zsSa16KW/wnr37/NdhavCeNYy0hYf401+YFrUyZw4pS3FYLG7CKvRGm/q/73c5pnsVmKVTdrcwTdNAGflio3gdqTQBFxd/r1yip3fvxG+Hxx9nQu3qiUhOtgxwAAA)" width="640" height="1136" src="assets/foto/kudrny.webp" srcset="assets/foto/kudrny-720.webp 720w, assets/foto/kudrny.webp 941w" sizes="(width &lt; 761px) 40vw, 26vw" alt="Delší kudrnaté vlasy a upravené vousy" loading="lazy"></i><i class="line"><img style="--soft:url(data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAADwBgCdASoSACAAPmEqkUYkIqGhKAqogAwJYwCdMt0VvtQbQD0jDPAKcJRNtlPnYOGW5gBPyZAiWJDmBouHqNMAAP7+oCO1+A4nPyfT4hlP5Zkju1/5doNWaqTTv3b5+0hu/iZg6GLXOHZMUSccWku21EmMVL1QkpxQ+yIENDwfW5Va0PwUZR7Kx1FskLi2P8Dz0vGniMXBjPbDm7gjK5Z72oQ5e8uzkXGm8dL5sYGsgUEJeT9J4GkrqWliv11YMkiLPLEXI/A6MZRH+BYOFfxyzcSiPIuNGODSXLCJ7CVmLJNXGycFj2lIdsWV4aoVklJYQuww39M8QRdJX7XGcvoyKci3jSlD+D0AAA==)" width="640" height="1136" src="assets/foto/krivka.webp" srcset="assets/foto/krivka-720.webp 720w, assets/foto/krivka.webp 941w" sizes="(width &lt; 761px) 33vw, 20vw" alt="Vyholená linka v krátkých vlasech" loading="lazy"></i></div>
 </section>
 <section class="route" id="kontakt">
- <img width="2400" height="1350" class="ribbon turn" src="assets/film/pruh-b7.webp" alt="" loading="lazy">
+ <img style="--soft:url(data:image/webp;base64,UklGRr4CAABXRUJQVlA4WAoAAAAQAAAAHwAAEQAAQUxQSD0BAAANgFjbtmln3/e+bds2G0oH6SQjDX3Etm0bDzdmAxExAfiPhIDSHyOMXGcy0s1j/meIVOsOec0yfqF1IPwAq3JEoib+9JFnw09DO8I3CKv1JIPycw4AmFD9fmif/wojM4firocbAYAgPEMTbrJD68+fMEpbNGa+fqYAfb452j9j0qlEkx1deaAAkem9MZ/shKOAcHuwsnYhKiTaWjbcdM5NXgo6SyBq5+4oAPFmZ36NM0oJuPnjctZfCe6N7fXY2JNHCoC/2pjbUWhYAKBnI3uZjDNbFld6H0QAEK63ZraVcoKPxbPh7XzeHKiGbABE7mxj/lCvJPgivRhbDRetJj8gPJ6srRzrZQRfp1fjs8GKTXZ6sbt5wNllBN+md/OjinK4/+JZpWLwo/RxdfAh1KeWEPw4dzw2c4JfFa/3AABWUDggWgEAAPAGAJ0BKiAAEgA+YSqQRaQioZgMBABABgS2AFYX63yC9DnAXhLvGJEMegB+m5OvWixeK/gzO1tof0fky0h6OAAA/vaJ362+awLkH/tyqk6/Z4WkYxTygMvPSR9C7YQWK+HwfjGX/KuofTx9bTIZau51BL2R/D39AbEPgIP+W4iTyS09xvtLfmZ3g20OWysXvJrnSlxKg5dorqip4T3kX69KGt+0lHPnx6zXlzefms7A5pi7+9DUDd4WCTj3d1S1H6hm/LP1uOdHwHzLce8IjkcP/SjXA1hIwgLaf4NnvqV38wur4zgfyxzC551gXOpMPEdkjc6yYGPgXoG0D5v8NnKdo7a1vWVfYUtuNYWDw7EF6kYcOojYixPhemc3zI8C/idFtZYwh+t6yf7Mf//1NvPwJmswnYgz+huH2GcGD+DcPsK6/t4//jWyPNlbjML5Q23PABATmAAAAAA=)" width="2400" height="1350" class="ribbon turn" src="assets/film/pruh-b7.webp" alt="" loading="lazy">
  <div class="how">
   <h2>Barákova 237/8,<br>Říčany</h2>
   <div>

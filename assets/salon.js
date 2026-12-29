@@ -2,7 +2,6 @@
 const one = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-document.body.classList.add('ready');
 
 // Reserve the layout, but leave the second and later photographs off the critical path.
 function watchPhotographs() {

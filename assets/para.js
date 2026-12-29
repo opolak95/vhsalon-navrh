@@ -116,7 +116,7 @@ function condensation() {
     if (document.hidden || !active || reduce.matches) return;
     const dt = Math.min(.05, (now-last)/1000);
     last = now;
-    if (intro < 1) {
+    if (intro < 1 && clear) {
       const next = Math.min(1,intro+dt/1.26);
       initialPass(intro,next);
       intro=next;
@@ -187,14 +187,18 @@ function condensation() {
     }
     schedule();
   }
+  const photo = panel.querySelector('img');
+  let clear = false; // Sklo se začne odkrývat, až když je za ním fotka.
   fog.decode().then(() => {
+    panel.classList.add('fogged');
     canvas.hidden = false;
     prepare();
+    photo.decode().catch(() => {}).then(() => { clear = true; });
     new ResizeObserver(prepare).observe(panel);
     new IntersectionObserver(([entry]) => { active = entry.isIntersecting; schedule(); }).observe(panel);
     document.addEventListener('visibilitychange',schedule);
     reduce.addEventListener('change',motion);
     motion();
-  }, () => {}); // Bez obrázku páry zůstane čistá výloha.
+  }, () => panel.classList.add('fogged')); // Bez obrázku páry zůstane čistá výloha.
 }
 condensation();

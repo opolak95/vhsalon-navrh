@@ -2,6 +2,19 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8"/>
+<script id="nacitani">
+document.documentElement.classList.add('js');
+for (const type of ['load', 'error']) document.addEventListener(type, async ({target: image}) => {
+  if (image.tagName !== 'IMG' || image.classList.contains('here')) return;
+  const soft = image.style.getPropertyValue('--soft');
+  if (type === 'error' && soft) return; // Nestažená fotka nechá na místě aspoň náhled.
+  await image.decode().catch(() => {});
+  image.classList.add('here');
+  // Fotka z mezipaměti, která stihla první vykreslení, se nijak neanimuje.
+  if (!performance.getEntriesByType('paint').length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  image.animate(soft ? [{filter: 'blur(9px)'}, {filter: 'blur(0)'}] : [{opacity: 0}, {opacity: 1}], {duration: 320, easing: 'ease-out'});
+}, true);
+</script>
 <meta name="robots" content="noindex, nofollow">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="no-referrer" name="referrer"/>
@@ -28,7 +41,7 @@
 <main id="obsah">
 <section class="film" id="salony">
  <div class="stage">
-  <div class="reel"><picture><source media="(width > 760px)" srcset="assets/film/uvod/siroky/posun-000.webp"><img src="assets/film/uvod/vyska/posun-000.webp" alt="" fetchpriority="high"></picture><canvas aria-hidden="true" hidden></canvas></div>
+  <div class="reel"><picture><source media="(width > 760px)" srcset="assets/film/uvod/siroky/posun-000.webp"><img style="--soft:url(data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBACdASoaACAAPmEqj0WkIqEYDAQAQAYEoAATbg24Ern/H5J6meRpW4onsYAA/voYfawp/qsh+7/6qp6/G0auma2+UlYDjv7J9qh/o5+HtluDsFZkwBXreGpcqMyuQhP3sNlup85914h4uIqCrvD/bXtsm22gG1Y6Z4YLrufsxpL7QTiBp2S1nNp+ZI6RC+cb2bm0CrktRKfwLEh01VLeTX7+FeMvvKtdiUKreV2HB13gAAA=)" src="assets/film/uvod/vyska/posun-000.webp" alt="" fetchpriority="high"></picture><canvas aria-hidden="true" hidden></canvas></div>
   <h1>Vyberte si salon</h1>
   <div class="choices">
     <a class="lane red" href="barbershop7.html#vyloha"><span>Barbershop 7</span><small>Říčany · OC Lihovar</small></a>
@@ -41,21 +54,21 @@
 <section class="salons" id="kontakt">
  <h2>Ceny a kontakty</h2>
  <article class="salon shop">
-  <div class="look" aria-hidden="true"><img width="1092" height="1440" src="assets/foto/lihovar.webp" srcset="assets/foto/lihovar-720.webp 720w, assets/foto/lihovar.webp 1092w" sizes="(width &lt; 761px) 51vw, 29vw" alt="" loading="lazy"></div>
+  <div class="look" aria-hidden="true"><img style="--soft:url(data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAADwBQCdASoYACAAPmEqkUYkIqGhKAqogAwJZwCdMzL6D6mgLfjCqPwTldWKaq45GYH84YDas1iKAAD9s/7OR7LA8OEx+VU3T2WqAE6LQtSyGLJv1ja1BamZzulqXNzf1viHmlD5UJ6cskEQFjIK/t795apl6cfRsYcVzDsLiSfi5VvqkpMxJk2np1uGbwufikB2iiJvt9rile+R67gBTa4F0+j4rn1dT59bKW0Y2vaJsTTJ8FYRpsEt4mNXxr8BiED7tkk7GkEI3y3ziMr5KpU9qz5LWcaY+8rxydcV9x5x29PD/MJcIYB/T/gK3i8UiogfkX/bZfC1zjbS/dvZnvMmBpg69xzu2sDgAA==)" width="1092" height="1440" src="assets/foto/lihovar.webp" srcset="assets/foto/lihovar-720.webp 720w, assets/foto/lihovar.webp 1092w" sizes="(width &lt; 761px) 51vw, 29vw" alt="" loading="lazy"></div>
   <h3><a href="barbershop7.html">Barbershop 7</a></h3>
   <div class="money"><p><span>Střih</span> <b>500 Kč</b></p><p><span>Úprava vousů</span> <b>350 Kč</b></p></div>
   <div class="find"><p>OC Lihovar, Barákova 237/8, Říčany</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=OC+Lihovar%2C+Bar%C3%A1kova+237%2F8%2C+%C5%98%C3%AD%C4%8Dany" target="_blank" rel="noopener noreferrer">Mapa</a><a class="phone" href="tel:+420722715377">+420 722 715 377</a></div>
   <div class="book"><a class="btn" href="https://noona.app/cs/barbershopricany7" target="_blank" rel="noopener noreferrer">Rezervovat online</a><a class="btn more-of" href="barbershop7.html">Ceník a ukázky</a></div>
  </article>
  <article class="salon blush">
-  <div class="look" aria-hidden="true"><img width="1080" height="1182" src="assets/lak/ruka.webp" srcset="assets/lak/ruka-720.webp 720w, assets/lak/ruka.webp 1199w" sizes="(width &lt; 761px) 63vw, 36vw" alt="" loading="lazy"></div>
+  <div class="look" aria-hidden="true"><img style="--soft:url(data:image/webp;base64,UklGRrACAABXRUJQVlA4WAoAAAAQAAAAHAAAHwAAQUxQSD8BAAANgGTbtmnn+X3/H9u2a04zUktLU7Jt23j2C/e9QQMigoHbRoq6fFiYVzD/v3G8F9KDLay6P7fo19pRbnLHpu7x8kZ36cX2KeHz+c257s6xQwUprfuN/VlXExc0W66oQmUS2dFSZf+Foqc6guDzc6UD7PSpR4JQV2d8IZDpqjmfeSWZm9OphF8ZiFnRG4uAaGsWkGCxKTcgXGt+BiQSXdGF5xB9Mb/PRBxTDXkbF4hGsjcGfQkDT+ABC76mWYdD2b7LYpG4NjdEQ1tYz+NgJuW4BmzDkuAvaoMQOp1p5xdfke91z4SMsqRHC5CoTrmEirlVssCabCSswfV8UgDlU5tFWI2VKxGQqGi/IaynB2nEYkzz8LhZSHII4x5en+c1AdIoxXtl8TpGqFmY5tPyeZxlKJt3PXOTpB6MMnUpk6gwAFZQOCBKAQAAMAgAnQEqHQAgAD5hKJBFpCKhlAaoQAYEtQBYhmTdAXYBvLt0AWwEft+VWqAfpmHTO0TMqcdNbHgsvDf+F9KtrncULdJNAGeJdgAA/u2uPy4JMk64kKqeHIhe8n79+ocWyf9qL3zunGe800rDAboCcaCs/m4LP9SsrWwgLZv+esfkAspLXKEJW7y/uOmbTPdbdGAKrT1WcMEPT2foPMZ//ltnfNSiqiQNA5bT7NiWVJw9xLWDYVQWiz8ge1uc6Wb8yO4PMo8W8/S2nu2FjUna4/vMKSgv5hm4BfvutkAwnnXNV7N5+6qhJUIRfvYbGxgevKSmcImR2idQTE3Y9N8vzsgacM/j9OFsgup5rWGSTW9cCNt8aTjAmmmquWiTOhI3zED9B9hoPNOnCfVQGaQ8GinhJiHrtVio3nLNu4XTg3pECRrOkcKeAAAA)" width="1080" height="1182" src="assets/lak/ruka.webp" srcset="assets/lak/ruka-720.webp 720w, assets/lak/ruka.webp 1199w" sizes="(width &lt; 761px) 63vw, 36vw" alt="" loading="lazy"></div>
   <h3><a href="beautybyhalin.html">Beauty By Halin</a></h3>
   <div class="money"><p><span>Manikúra</span> <b>450 Kč</b></p><p><span>Manikúra + gel lak</span> <b>650 Kč</b></p></div>
   <div class="find"><p>Na Harfě 916/9a, Praha 9</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Na+Harf%C4%9B+916%2F9a%2C+190+00+Praha+9" target="_blank" rel="noopener noreferrer">Mapa</a><span class="only">Objednání jen telefonem</span></div>
   <div class="book"><a class="btn" href="tel:+420776189256">Zavolat 776 189 256</a><a class="btn more-of" href="beautybyhalin.html">Ceník a ukázky</a></div>
  </article>
  <article class="salon night">
-  <div class="look" aria-hidden="true"><img width="1080" height="810" src="assets/foto/salon.webp" srcset="assets/foto/salon-720.webp 720w, assets/foto/salon.webp 1080w" sizes="(width &lt; 761px) 82vw, 51vw" alt="" loading="lazy"></div>
+  <div class="look" aria-hidden="true"><img style="--soft:url(data:image/webp;base64,UklGRj4BAABXRUJQVlA4IDIBAAAwBwCdASogABgAPmEkj0UkIiEYDAYAQAYEtgBOmUI/u8CZwMlmK9kinFJ59gNv1IxduIGOHG7amDiFbroA1UdvX1AA/v5LHuLkCJ3DzOEfbD79l153TD5A2rPidzevlkDodujgMdkNKkM/TWGCTk/C2bZc33fEdGNYpDn3gFcnX2U5rPRJQZuPNZnkcYvnYMx/EyF8RCTGMZ0Moubyejzw1PMB684ajQyclctZ8c3bVLvPuacYlpP3nZ1z4W5pt7lgERYyPjRv156AWUyVfT4vjtaaCvA7eFUPGCsXXUw0601LptEJ9fQDvfo5MshO72gdTTC/uhUJJaxS9X80XWz36aUh8fC1ZhxNRAQ59im1bH5METQgIE4S4fD9s2Zyn10iu5IfGzrJQmIw7+zaUMaugAA=)" width="1080" height="810" src="assets/foto/salon.webp" srcset="assets/foto/salon-720.webp 720w, assets/foto/salon.webp 1080w" sizes="(width &lt; 761px) 82vw, 51vw" alt="" loading="lazy"></div>
   <h3><a href="vlastabarbershop.html">Barbershop Vlasta</a></h3>
   <div class="money"><p><span>Střih</span> <b>450 Kč</b></p><p><span>Úprava vousů</span> <b>250 Kč</b></p></div>
   <div class="find"><p>Na Harfě 916/9a, Praha 9</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Na+Harf%C4%9B+916%2F9a%2C+190+00+Praha+9" target="_blank" rel="noopener noreferrer">Mapa</a><a class="phone" href="tel:+420773989733">+420 773 989 733</a></div>

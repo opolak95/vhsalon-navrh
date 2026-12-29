@@ -1,4 +1,4 @@
-.b7{--title:Zilla,Sofia,sans-serif;--weight:600;--paper:#f0e9d8;--ink:#172538;--accent:#a52527;--rail:clamp(11px,1.35vw,25px);--end:#f8f6ee}
+.b7{--title:Zilla,ZillaN,Sofia,SofiaN,sans-serif;--weight:600;--paper:#f0e9d8;--ink:#172538;--accent:#a52527;--rail:clamp(11px,1.35vw,25px);--end:#f8f6ee}
 .b7 .btn{color:#fff;background:#a52527}
 .b7 .mast,.b7 footer{padding-inline:calc(var(--pad) + var(--rail))}
 .b7 .mast{transition:transform .25s}
@@ -8,10 +8,12 @@
 .b7 main{margin-inline:var(--rail)}
 /* Výloha podle skutečné: pruhovaný rám se zaoblenými rohy, mléčné sklo, červený nápis a vousáč natištěný na skle. */
 .steam{height:100svh;min-height:36rem;display:grid;place-items:center;padding:calc(var(--bar) + var(--rail)) var(--pad) calc(var(--rail) + 5vh);position:relative;isolation:isolate;background:repeating-linear-gradient(128deg,#a22629 0 5rem,#fff9e9 5rem 10rem,#162737 10rem 15rem,#fff9e9 15rem 20rem)}
+/* Fotka čeká na páru, jinak by na okamžik problikla čistá. */
+.js .window:not(.fogged) img{object-position:-300vw 0!important}
 .sign{display:grid;justify-items:center;pointer-events:none}
 /* Tenký krémový podklad drží nápis čitelný i nad setřeným sklem. */
 .sign h1 img{width:min(62vw,96svh);height:auto;filter:drop-shadow(0 0 1.5px #f8f4e9) drop-shadow(0 0 1.5px #f8f4e9) drop-shadow(0 0 1px #f8f4e9)}
-.sign p{display:flex;align-items:center;gap:1.1em;font:600 clamp(1.25rem,1.75vw,2.4rem)/1 Zilla,serif;margin-block:2vh 3vh;padding:.3em .7em;border-radius:.3em;background:#f3efe4d9}
+.sign p{display:flex;align-items:center;gap:1.1em;font:600 clamp(1.25rem,1.75vw,2.4rem)/1 Zilla,ZillaN,serif;margin-block:2vh 3vh;padding:.3em .7em;border-radius:.3em;background:#f3efe4d9;white-space:nowrap}
 .sign p:before,.sign p:after{content:"";flex:none;width:3.2em;height:.36em;border-block:2px solid}
 .sign .man{height:clamp(10rem,27svh,20rem);width:auto}
 /* Po odjetí úvodu převezme vousáče hlavička. */
@@ -19,7 +21,7 @@
 .face{width:calc(var(--bar)*.68);aspect-ratio:.88;background:currentColor;mask:url(loga/b7-znak.svg) center/contain no-repeat;transition:opacity .25s}
 .at-top .face{opacity:0;pointer-events:none}
 .window{position:absolute;inset:var(--rail) 0;border-radius:clamp(1.6rem,3vw,3.4rem);overflow:hidden;z-index:-1;--ink:#192532}
-.window img,.window canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 20%}
+.window img,.window canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;object-position:58% 20%;background-position:58% 20%}
 .window canvas{touch-action:pan-y pinch-zoom;cursor:grab}
 .window canvas:active{cursor:grabbing}
 .lettering{display:grid;grid-template-columns:22% 1fr;gap:2rem 6vw;padding:5vw var(--pad);background:#142639;color:#faf0d7}
@@ -27,7 +29,7 @@
 .lettering .head p{margin-top:1.2em;max-width:20ch}
 .letters{display:grid;grid-template-columns:1fr 1fr;gap:1.9vw 5vw;align-items:start}
 .letters .service{display:flex;justify-content:space-between;gap:1.25rem;align-items:baseline}
-.letters h4,.letters b{font:600 clamp(1.3rem,1.75vw,2.2rem)/1.08 Zilla,serif;letter-spacing:-.025em}
+.letters h4,.letters b{font:600 clamp(1.3rem,1.75vw,2.2rem)/1.08 Zilla,ZillaN,serif;letter-spacing:-.025em}
 .letters b{flex:none}
 .letters small{font-size:.77em}
 .letters .service span{display:inline-block;margin-top:.25em}
@@ -42,11 +44,11 @@
 .crops i{display:block;overflow:hidden;height:33vw;margin-right:calc(1.1vw - var(--cut));clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
 .crops i:first-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
 .crops i:last-child{margin-right:0;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%)}
-.crops img{width:100%;height:100%;object-fit:cover}
-.crops .team img{object-position:50% 66%}
-.crops .slick img{object-position:50% 45%}
-.crops .curls img{object-position:50% 58%}
-.crops .line img{object-position:50% 52%}
+.crops img{width:100%;height:100%;object-fit:cover;background-size:cover}
+.crops .team img{object-position:50% 66%;background-position:50% 66%}
+.crops .slick img{object-position:50% 45%;background-position:50% 45%}
+.crops .curls img{object-position:50% 58%;background-position:50% 58%}
+.crops .line img{object-position:50% 52%;background-position:50% 52%}
 .route{position:relative;isolation:isolate;overflow:clip;padding:6vw var(--pad) 5vw}
 .how{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem 6vw}
 .how h2{font-size:clamp(2.7rem,6vw,7.6rem);line-height:.98}
@@ -55,7 +57,7 @@
 .how .link+p{margin-top:1.2em}
 .turn{width:112vw;left:-9vw;bottom:-15vw;z-index:-1;transform:scaleY(.6)}
 .reach{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.6vw;background:var(--end);padding:1.8vw 2.4vw;margin-top:clamp(7rem,17vw,20rem)}
-.reach .phone{font:600 clamp(1.8rem,3vw,3.8rem)/1.1 Zilla,serif;letter-spacing:-.03em}
+.reach .phone{font:600 clamp(1.8rem,3vw,3.8rem)/1.1 Zilla,ZillaN,serif;letter-spacing:-.03em}
 .reach .more{flex-direction:row;gap:0 1.8em;margin-left:auto}
 @container root (width < 62rem){
  .lettering{grid-template-columns:1fr}

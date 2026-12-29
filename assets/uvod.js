@@ -206,6 +206,7 @@ function schedule(){
   if (enabled && visible && !document.hidden && !raf) raf=requestAnimationFrame(tick);
 }
 function measure(){
+  document.body.classList.add('laid');
   stage.classList.remove('flying');
   choices.style.height='';
   for (const link of links) link.removeAttribute('style');

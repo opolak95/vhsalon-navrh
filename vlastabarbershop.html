@@ -2,6 +2,19 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8"/>
+<script id="nacitani">
+document.documentElement.classList.add('js');
+for (const type of ['load', 'error']) document.addEventListener(type, async ({target: image}) => {
+  if (image.tagName !== 'IMG' || image.classList.contains('here')) return;
+  const soft = image.style.getPropertyValue('--soft');
+  if (type === 'error' && soft) return; // Nestažená fotka nechá na místě aspoň náhled.
+  await image.decode().catch(() => {});
+  image.classList.add('here');
+  // Fotka z mezipaměti, která stihla první vykreslení, se nijak neanimuje.
+  if (!performance.getEntriesByType('paint').length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  image.animate(soft ? [{filter: 'blur(9px)'}, {filter: 'blur(0)'}] : [{opacity: 0}, {opacity: 1}], {duration: 320, easing: 'ease-out'});
+}, true);
+</script>
 <meta name="robots" content="noindex, nofollow">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="no-referrer" name="referrer"/>
@@ -10,6 +23,7 @@
 <meta content="Pánský střih, střih s úpravou vousů a úprava vousů na adrese Na Harfě 916/9a, Praha 9. Ceník, otevírací doba a online rezervace." name="description"/>
  <link rel="icon" href="assets/znak.svg" type="image/svg+xml">
  <link rel="preload" href="assets/pisma/sofia.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/loga/vlasta.svg" as="image">
  <link rel="stylesheet" href="assets/salon.css">
  <link rel="stylesheet" href="assets/vlasta.css">
  <script src="assets/salon.js" defer></script>
@@ -18,7 +32,7 @@
 </head>
 <body class="vlasta" id="nahoru">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
-<header class="mast">
+<header class="mast at-top">
  <div class="marks"><a href="index.html" class="brand" aria-label="VH Salon – výběr salonu">VH Salon</a><a class="face" href="#nahoru" aria-label="Barbershop Vlasta – začátek stránky"></a></div>
  <nav aria-label="Na stránce"><a href="#cenik">Ceník</a><a href="#ukazky">Střihy</a><a href="#kontakt">Kdy a kam</a></nav>
  <div class="actions"><a class="phone" aria-label="Zavolat do salonu" href="tel:+420773989733"><svg width="22" height="22" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.2 2c1.5-.85 2.26-.2 2.9 1.08l1.42 3.19c.56 1.25.4 1.82-.23 2.53l-1.42 1.46a15 15 0 0 0 5.94 5.94l1.5-1.43c.65-.67 1.38-.72 2.25-.36l3.48 1.53c1.29.55 1.46 1.6.84 2.93l-1.05 1.88C9.92 20.25 3.81 14.19 2.16 7.07 1.7 5.12 3.11 3.19 5.2 2Z"/></svg><span>+420 773 989 733</span></a><a class="btn" href="https://noona.app/cs/vlastabarbershop" target="_blank" rel="noopener noreferrer">Rezervovat<span class="long"> online</span></a></div>
@@ -26,16 +40,16 @@
 <main id="obsah">
 <section class="wall">
  <div class="shot">
-  <img class="room" src="assets/foto/reportaz-salon.webp" srcset="assets/foto/reportaz-salon-720.webp 720w, assets/foto/reportaz-salon.webp 2400w" sizes="(width &lt; 761px) 90vw, 109vw" width="2400" height="1467" alt="">
-  <img class="men" src="assets/foto/reportaz-dva.webp" srcset="assets/foto/reportaz-dva-720.webp 720w, assets/foto/reportaz-dva.webp 1080w" sizes="(width &lt; 761px) 69vw, 41vw" width="1080" height="1439" alt="Holič s fénem a hřebenem za usměvavým zákazníkem s upraveným vousem" fetchpriority="high">
+  <img style="--soft:url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBQCdASogABQAPl0kj0UjoiGYBgA4BcS0gAAw4SXL0WVUNvISZHddwlArX8rlZ3YAAP7+i+eFyQq8S5mNG6xxC3pmYW9rgP31q/dURnCK+vt0Z2yb3LqceNNBrHtXzj/3gd2H5NadtHelBTT5ZFFTNUTx0qjbhea//1nMo4aRzSqXK0Oqgl3qb2zt0nsVM2hfuOLuh0UP7T0YZbbdxPjnAA2K3zj7NflxoAAA)" class="room" src="assets/foto/reportaz-salon.webp" srcset="assets/foto/reportaz-salon-720.webp 720w, assets/foto/reportaz-salon.webp 2400w" sizes="(width &lt; 761px) 90vw, 109vw" width="2400" height="1467" alt="">
+  <img style="--soft:url(data:image/webp;base64,UklGRgADAABXRUJQVlA4WAoAAAAQAAAAFwAAHwAAQUxQSHcBAAANkG7bmiFJN9S2bdv43f3cPbZt20wFvhhkZOEJImICUIW8VtmUylAzudD98/pjXRLvPRxN5Zujd1SKGOhzaOx/+6qk+pEI4LWkfSmqNQXoJwRKTT60dMB8qmUl6U8Nrfj4qhUle4MaevtDlsJlU/0PYm3D0fuECrDG3pFRfAYbO2i6ffOzDXXurdR9SQioG10d/X72kc5TC5u/CbmieXo1PvGO/hP9S588wrJ74evdDGANAzOGUFQM9jz5DjRs7vxKULxl4qupf9+7KwglqoHmruTWeLNBqbxz/uOJOuVdSWhbenSLf0WLN7WimOqq//yzUb+JZG9NyEe2oUYYy+n83aV9gfDPcy/mFuWXVry/2b/ThLD/eOGFGWiqaUbWOfnldwH92opHV3Q7R20j+5GxHO/sjze9LPlgADirjaW8j/e/DNYCHgCyJI6zPOiXkUIwiaPfaR7vmaU4lMa/4tTloH54kBIKxZEOQPU0c+Q7rTODIFOSBQAAVlA4IGIBAAAwBwCdASoYACAAPmEqkEYkIqGhKAqogAwJaQATjPn9PFW4DuZ799QMnRTRgU0kzrN17qMe08Fg+fo3twHXpbPTVQAA/v98gdLaqJTezj2e8JZKfQTMAcvyxeINBYqD5uLzFO43rP1ymTQ1RH7hsn1XaC3QpYchJm3b1y7KrMc6SfYnrsv3yX9NiG+L1TERZNhQVoL1Npp/V/Q6GFianyMCT6W7ypjvGKqP9X8bGofJnhdI5vSq7/tSOLBrsn2Txj/pYf9ppst34qt6nBLw31rvmkNfIg1ezOKQP5ct6W7wiApxmD+AoSQw7NE0PHKgcVgvRtRWskL8MOCQzLNnUWQ6QgZI55Af3f0N+IV0IgEuSiEqh7uKuntm2ojawSCgdXh+5dSpeWohoiNYsYkvU74hoviResL1Up/RvM2GrOTLjfIu6TN6xFyvZuqJudT6/1Brv53U9AMhjZsrlbEXh1igAAA=)" class="men" src="assets/foto/reportaz-dva.webp" srcset="assets/foto/reportaz-dva-720.webp 720w, assets/foto/reportaz-dva.webp 1080w" sizes="(width &lt; 761px) 69vw, 41vw" width="1080" height="1439" alt="Holič s fénem a hřebenem za usměvavým zákazníkem s upraveným vousem" fetchpriority="high">
  </div>
  <p class="location">
   <a href="#kontakt">Na Harfě 916/9a, Praha 9</a>
-  <a class="today" href="#kontakt">Po–Pá 10:00–19:00, So 11:00–17:00</a>
+  <a class="today js-late" href="#kontakt">Po–Pá 10:00–19:00, So 11:00–17:00</a>
  </p>
  <h1 aria-label="Barbershop Vlasta">
   <svg aria-hidden="true" viewBox="0 0 441 67"><text x="-3" y="66" textLength="446" lengthAdjust="spacingAndGlyphs">BARBERSHOP</text></svg>
-  <img src="assets/foto/vlasta-knir.webp" width="271" height="69" alt="">
+  <img class="fade" src="assets/foto/vlasta-knir.webp" width="271" height="69" alt="">
   <svg aria-hidden="true" viewBox="0 0 253 67"><text x="0" y="66" textLength="253" lengthAdjust="spacingAndGlyphs">VLASTA</text></svg>
  </h1>
 </section>
@@ -49,23 +63,23 @@
 <section class="cuts" id="ukazky">
  <h2>Střihy na Harfě</h2>
  <div class="reel"><div class="film">
-  <img src="assets/foto/film-fen.webp" width="480" height="720" alt="Ruka holiče v rukavici s fénem" loading="lazy">
-  <img src="assets/foto/film-strojek.webp" width="480" height="720" alt="Kontura na zátylku strojkem" loading="lazy">
-  <span class="pick"><img src="assets/foto/film-profil.webp" srcset="assets/foto/film-profil-720.webp 720w, assets/foto/film-profil.webp 1260w" sizes="(width &lt; 761px) 78vw, 36vw" width="1080" height="720" alt="Krátký střih s přechodem a vousem z profilu" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAADwBQCdASoVACAAPmEqk0YkIqGhKAqogAwJaQATlXlLBYX/lPw9I+rAW4jLBk0WQ72gOT/BNRPezAD+/uilHcd5PCMumXVcBAEioTKzc4F//nbPnGB/vZBcbstRhheaw/Eguh/jB7HZfiPmWuW02zexS/Gh3/cW9tv8GAP3T1uwRp9vNWvcvKjbhXYoabi7i6zawl7/Y7DZPB7W10f8YwQ/84zkG0n5L/A/G8UOdmwSr4zff+OblWrqxlry/O+uB0Fa2jEa75Pw7W516PZaq5ITGxaUFZij7ot23JojMrNAdtaoN/vXSamycgnhiTYAM5LNWoQex//xPnVHyLXe8spX1kAAAA==)" src="assets/foto/film-fen.webp" width="480" height="720" alt="Ruka holiče v rukavici s fénem" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAAAwBQCdASoVACAAPmEokUWkIiGYDAQAQAYEtIAAEtR4tkyscGhWpxuIUnafaxdspRm2lgD+/aBV8/SWhVqxAk2ZS7pLm1gqAKLTcwAF6iFrPwVS3FrSez3/MB5UJkkimTy1lyRj/xD8MEZsll0IszmchlBBMbwrV6ILVZ8ZNw63ucv5uvnPLwfs59ec0mgAn/+M3Dz7ND6nze2F8kP9KtmU6UhiPyLM4ZqUI2E8/qXBfops1SxH0vclv9jao5gSxqfjRlFssgpn+IA7KEMqRW9eFklMJVNR/VFRFsuKGorOx0B9Oc3CQAAA)" src="assets/foto/film-strojek.webp" width="480" height="720" alt="Kontura na zátylku strojkem" loading="lazy">
+  <span class="pick"><img style="--soft:url(data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAAAQBgCdASogABUAPmEqkEWkIqGYDAQAQAYEtIAJyb4A9WNyARHAfpUtyxKpqCzBI9HaznOTX5HFmhAA+10f+t2sNtZYRvWGR81iicqVdIf66Czz2blMtEvD4CWo8t7bUxjvs7sihUki1WXPTxlMA3u3YIYfCeYFsXc82ZJVzGBl8MCsYgT6s74RDRrPxpjTng0TisaYL1J0rtMKtw9YjkN+87Ac09ktC2p+FvN+wEq1AHk7p2vYy9Alhs8v68y/7wMPn3YRS/zCvmFF/vbK9YC5W71CB5qZYDB6gfdmfv6VA2kvb5Twk9Dv/fu4m9wxFwhG4RoDKuZM/DIAAAA=)" src="assets/foto/film-profil.webp" srcset="assets/foto/film-profil-720.webp 720w, assets/foto/film-profil.webp 1260w" sizes="(width &lt; 761px) 78vw, 36vw" width="1080" height="720" alt="Krátký střih s přechodem a vousem z profilu" loading="lazy">
    <svg aria-hidden="true" viewBox="0 0 300 200"><path pathLength="1" d="M176 28C130 22 96 58 97 108c1 44 32 76 72 74 42-2 70-40 66-88-4-44-34-72-78-66-10 2-19 6-27 12"/></svg></span>
-  <img src="assets/foto/film-zatylek.webp" srcset="assets/foto/film-zatylek-720.webp 720w, assets/foto/film-zatylek.webp 1260w" sizes="(width &lt; 761px) 78vw, 36vw" width="1080" height="720" alt="Přechod na zátylku" loading="lazy">
-  <img src="assets/foto/film-andis.webp" width="480" height="720" alt="Strojek v ruce holiče" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAAAwBgCdASogABUAPmEqkEUkIqGYDAQAQAYEtIAJ4C+x11tYAQ7/ZmNKZYIZplEHLx55J3e4lgQj6EpAAP7q8a+Tz8Ocf0wdFK0jGmtfKH9PHbW81CCbm0HafZ6xy0gXIbGrAEwLrKBg6pdeIDATxrm79N9KV4uWGGpZGgVWgX7x0nCp6p4pL8/LIfUXc96arXHx3XNeXPv2Eu8KAIRAxmKyUSTma092qpx4+6h+4AbQQLul8l8Kagzc2+VtkL/V3PP9eCrMVBiQ84LmHEstczpULc7Sfmis4TzB3l6Q8x+Dhy0zDvjPvRBV92IilPletLAAAA==)" src="assets/foto/film-zatylek.webp" srcset="assets/foto/film-zatylek-720.webp 720w, assets/foto/film-zatylek.webp 1260w" sizes="(width &lt; 761px) 78vw, 36vw" width="1080" height="720" alt="Přechod na zátylku" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAACQBQCdASoVACAAPmEmkUWkIiGYDAQAQAYEtIAF6VhcnEB5P+ANYN297on2g0N838OegT3ugAD++aMXYeC7ZXL5ussFGd4JPWMj1ZZnG6yhoHdrZRW0eVW81hXxjlN7Utr0uBzg4BZ5w5rSRM+H5EFTYqwby1u1scqhGwk7nx1hfbGfIl5C4FV5LQom6xzdKCow+y/d/2ATe+Imq+Atw9A+bWCMePzik62sWUy+Cfxkbx/C1EF81h0x75ITbtqOSRaQKZeJtglm9Ae3RYAjt4gFTPjRubzFh28K3f6wKkYyuzoQ4HLOyu4kmghO3gAAAAA=)" src="assets/foto/film-andis.webp" width="480" height="720" alt="Strojek v ruce holiče" loading="lazy">
  </div></div>
  <div class="reel"><div class="film small">
-  <img src="assets/foto/film-salon.webp" srcset="assets/foto/film-salon-720.webp 720w, assets/foto/film-salon.webp 930w" sizes="(width &lt; 761px) 51vw, 24vw" width="810" height="540" alt="Salon večer: křesla, zrcadla a dlažba" loading="lazy">
-  <img src="assets/foto/film-police.webp" width="360" height="540" alt="Police s vodami po holení a pomádami" loading="lazy">
-  <img src="assets/foto/film-prace.webp" srcset="assets/foto/film-prace-720.webp 720w, assets/foto/film-prace.webp 930w" sizes="(width &lt; 761px) 51vw, 24vw" width="810" height="540" alt="Holič při stříhání" loading="lazy">
-  <img src="assets/foto/film-strojky.webp" srcset="assets/foto/film-strojky-720.webp 720w, assets/foto/film-strojky.webp 930w" sizes="(width &lt; 761px) 51vw, 24vw" width="810" height="540" alt="Strojky na pracovním stole" loading="lazy">
-  <img src="assets/foto/film-poukaz.webp" width="810" height="540" alt="Dárkový poukaz Barbershopu Vlasta" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAACQBQCdASogABUAPmEmkEUkIiGYBABABgS0gAiM2yABzfgD05QUnhN4aX4mr/ZknJAHDBMZwAD+/WCNm9NB6nuPOW8IW/cS7jlJri/HeNvsdpsXEnIHSrqgEP+5zWRSI+nAVVqHL2MULMIcRapGHyiHlWhnRFkjKOv2G4LWmbcL0KVX+1h2meir8ZzIsUosvX5z54l+X1/sxhgaaXJ6y0Rww04X2hICUy/LAOAn5gyiF5Ol+lE1MrZ2kBt6E2pvGs4STWRM8IfoWhK9AkAAAA==)" src="assets/foto/film-salon.webp" srcset="assets/foto/film-salon-720.webp 720w, assets/foto/film-salon.webp 930w" sizes="(width &lt; 761px) 51vw, 24vw" width="810" height="540" alt="Salon večer: křesla, zrcadla a dlažba" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAwBQCdASoVACAAPl0kjkUjoiEYBgA4BcS0gAnJoHWxm3Y9onv9qV1W31o4SOFBKkVmQAD+/OmUay3Ij/fiZIXVtD5nl58yR+TQ2sdm35schC71Hs5YxpM+G73vo5vMpe6Tj0fUf6mD4o3wXJpp3UwLvKnEydsgWnjZBXRaCE+iwlxCrcQku5j7+vc4u9IkAa70f8Vv+b5k984/WZ+0Jm+FxuHrKwE4G8jAqyD1gKB7+2HWLWfYNWmlis1QTdEXb1vsFbjgh8F/0zAmsV4yi/UhFLJmigAA)" src="assets/foto/film-police.webp" width="360" height="540" alt="Police s vodami po holení a pomádami" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAABwBQCdASogABUAPmEqkkYkIqGhKAqogAwJaQAAjyzxxDENP2ta2rkAPJd3LCHEY3Oavr0AAP7l6aviwnSfu4ehbyIQps6ewNha30UYlfOTYt+wD7/pPK4XtClsgtoY5sf7tsIu4miq8BhzwOhFRzHUWqF2R/OhGDW6KID3T8o7Z6AWnx3cpNEwoMjMso6mQU8otVrO4mZ2gJMovyl0h7CwtpgqiD9jidnD+g15uMEuDgGWY189hGnXWyjBoYjmhJ0tn5/Y7d7Iu10Jnv830s9FZU6MOxzCEBjeHi8ikT8XqKs2T0zAAAAA)" src="assets/foto/film-prace.webp" srcset="assets/foto/film-prace-720.webp 720w, assets/foto/film-prace.webp 930w" sizes="(width &lt; 761px) 51vw, 24vw" width="810" height="540" alt="Holič při stříhání" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAABQBQCdASogABUAPmEokEUkIqGYBABABgS0gAKKgW1MquI8HPxU5/iZ5Ev9R77Fm5XHRAAA/v0sxN+nzyeu4rqKQjgS1k5pncet8N/Wc/IFaWQW2f8CuaiKqBC3yjPpx98U0DA7ibUUa/6/kbPui9SHK5MTpB7IhluwsWSnRheNN5Aon7oYl8lLJmPkjc62z4f7XYNpFsSAk+G/VdarjAVqllA4IHSe9i9KhNDcdPzVF/ZMZn5op4uzAOQoBldx2i9e2fqaG2TaLXsjoWALGs4GXtil99dDqYflLz63ttUywxUOAOi/LkAA)" src="assets/foto/film-strojky.webp" srcset="assets/foto/film-strojky-720.webp 720w, assets/foto/film-strojky.webp 930w" sizes="(width &lt; 761px) 51vw, 24vw" width="810" height="540" alt="Strojky na pracovním stole" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAAAQBQCdASogABUAPmEmj0UkIiEYBABABgS0gAngFJEMKNC6svtQ+3aM+e/uTLktv2gAAP79KQs7v0L9O6UvSpb9WOt5TjCJBMDFLRUy3kDeWXai+KciIr6H/h2IzGpr5aSUkMASYzumW1veL/isvvfC8EbcszH6AhryqDN9C7OUJQixp2lTQwcPvcSZE+PYmiliQbOMCa7/NX1y8JMkO4fUf/PBy08DbqunaIBh45Xv/1Uyvc+F1tkU8xoE8CCNHikAAA==)" src="assets/foto/film-poukaz.webp" width="810" height="540" alt="Dárkový poukaz Barbershopu Vlasta" loading="lazy">
  </div></div>
 </section>
 <section class="visit" id="kontakt">
- <img class="evening" width="1080" height="1080" src="assets/foto/reportaz-den.webp" srcset="assets/foto/reportaz-den-720.webp 720w, assets/foto/reportaz-den.webp 1080w" sizes="(width &lt; 761px) 100vw, 100vw" alt="Barbershop Vlasta: řada křesel, vzorovaná dlažba a cihlový pult" loading="lazy">
+ <img style="--soft:url(data:image/webp;base64,UklGRjYBAABXRUJQVlA4ICoBAAAQBwCdASogACAAPmEokEWkIqGUBqhABgS0gAowPoDvN8LPxMFWuHlDI6GU1l12d0vkBLKviVmahlDeplIBH3ZAAAD+rcXzVG9nvq5pKu9pVl1TMpeQinlNBAOTRE5O1JYnErf6VCU0UhTWtAXViSMyoZ0QqFsNMKNU8zx0ie6kBCVyM/4UQQYn6hAdClQWWTbGDi5bQy8qMQZpBXmmaquBD7pZSfQbsQQH2qZuM6bt/6AlYPMjegTj4bIroMEtiDRDyw4/V3EpS0i63ipWTJ/i/ObWWw1MsheRDk8APVRO8V2i5IHdy0rcOAxNqvH+P2Z76WcMtfguiM03+Kreprv/wQCyU0U/c4SpVEZuHGFYFUEJOamOsA4dib3AGXND34Ea8iHBzuauAAAA)" class="evening" width="1080" height="1080" src="assets/foto/reportaz-den.webp" srcset="assets/foto/reportaz-den-720.webp 720w, assets/foto/reportaz-den.webp 1080w" sizes="(width &lt; 761px) 100vw, 100vw" alt="Barbershop Vlasta: řada křesel, vzorovaná dlažba a cihlový pult" loading="lazy">
  <div class="info">
   <img class="logo" src="assets/loga/vlasta.svg" width="700" height="377" alt="Barbershop Vlasta" loading="lazy">
   <h2>Na Harfě 916/9a</h2>

@@ -11,7 +11,7 @@ function openingToday(now) {
   return saturday ? 'Dnes 11:00–17:00' : 'Dnes 10:00–19:00';
 }
 const today = one('.today');
-const showToday = () => { today.textContent = openingToday(new Date()); };
+const showToday = () => { today.textContent = openingToday(new Date()); today.classList.remove('js-late'); };
 showToday();
 setInterval(showToday, 60000);
 

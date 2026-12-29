@@ -2,6 +2,19 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8"/>
+<script id="nacitani">
+document.documentElement.classList.add('js');
+for (const type of ['load', 'error']) document.addEventListener(type, async ({target: image}) => {
+  if (image.tagName !== 'IMG' || image.classList.contains('here')) return;
+  const soft = image.style.getPropertyValue('--soft');
+  if (type === 'error' && soft) return; // Nestažená fotka nechá na místě aspoň náhled.
+  await image.decode().catch(() => {});
+  image.classList.add('here');
+  // Fotka z mezipaměti, která stihla první vykreslení, se nijak neanimuje.
+  if (!performance.getEntriesByType('paint').length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  image.animate(soft ? [{filter: 'blur(9px)'}, {filter: 'blur(0)'}] : [{opacity: 0}, {opacity: 1}], {duration: 320, easing: 'ease-out'});
+}, true);
+</script>
 <meta name="robots" content="noindex, nofollow">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="no-referrer" name="referrer"/>
@@ -18,7 +31,7 @@
 </head>
 <body class="halin" id="nahoru">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
-<header class="mast">
+<header class="mast at-top">
  <a href="index.html" class="brand" aria-label="VH Salon – výběr salonu">VH Salon</a>
  <nav aria-label="Na stránce"><a href="#cenik">Ceník</a><a href="#ukazky">Manikúra</a><a href="#kontakt">Kontakt</a></nav>
  <div class="actions"><a class="btn" href="tel:+420776189256">Zavolat</a></div>
@@ -26,9 +39,9 @@
 <main id="obsah">
 <section class="polish" id="zkouska">
  <div class="salon-name"><h1>Beauty By Halin</h1><p>Na Harfě 916/9a, Praha 9</p></div>
- <div class="portrait"><div class="hand"><img src="assets/lak/ruka.webp" srcset="assets/lak/ruka-720.webp 720w, assets/lak/ruka.webp 1199w" sizes="(width &lt; 761px) 175vw, 111vw" alt="Manikúra na oválných nehtech od Halin" fetchpriority="high"></div></div>
+ <div class="portrait"><div class="hand"><img style="--soft:url(data:image/webp;base64,UklGRrACAABXRUJQVlA4WAoAAAAQAAAAHAAAHwAAQUxQSD8BAAANgGTbtmnn+X3/H9u2a04zUktLU7Jt23j2C/e9QQMigoHbRoq6fFiYVzD/v3G8F9KDLay6P7fo19pRbnLHpu7x8kZ36cX2KeHz+c257s6xQwUprfuN/VlXExc0W66oQmUS2dFSZf+Foqc6guDzc6UD7PSpR4JQV2d8IZDpqjmfeSWZm9OphF8ZiFnRG4uAaGsWkGCxKTcgXGt+BiQSXdGF5xB9Mb/PRBxTDXkbF4hGsjcGfQkDT+ABC76mWYdD2b7LYpG4NjdEQ1tYz+NgJuW4BmzDkuAvaoMQOp1p5xdfke91z4SMsqRHC5CoTrmEirlVssCabCSswfV8UgDlU5tFWI2VKxGQqGi/IaynB2nEYkzz8LhZSHII4x5en+c1AdIoxXtl8TpGqFmY5tPyeZxlKJt3PXOTpB6MMnUpk6gwAFZQOCBKAQAAMAgAnQEqHQAgAD5hKJBFpCKhlAaoQAYEtQBYhmTdAXYBvLt0AWwEft+VWqAfpmHTO0TMqcdNbHgsvDf+F9KtrncULdJNAGeJdgAA/u2uPy4JMk64kKqeHIhe8n79+ocWyf9qL3zunGe800rDAboCcaCs/m4LP9SsrWwgLZv+esfkAspLXKEJW7y/uOmbTPdbdGAKrT1WcMEPT2foPMZ//ltnfNSiqiQNA5bT7NiWVJw9xLWDYVQWiz8ge1uc6Wb8yO4PMo8W8/S2nu2FjUna4/vMKSgv5hm4BfvutkAwnnXNV7N5+6qhJUIRfvYbGxgevKSmcImR2idQTE3Y9N8vzsgacM/j9OFsgup5rWGSTW9cCNt8aTjAmmmquWiTOhI3zED9B9hoPNOnCfVQGaQ8GinhJiHrtVio3nLNu4XTg3pECRrOkcKeAAAA)" src="assets/lak/ruka.webp" srcset="assets/lak/ruka-720.webp 720w, assets/lak/ruka.webp 1199w" sizes="(width &lt; 761px) 175vw, 111vw" alt="Manikúra na oválných nehtech od Halin" fetchpriority="high"></div></div>
  <div class="colour">
-  <div class="pour"><img class="ribbon" src="assets/lak/kapka-puvodni.webp" alt=""></div>
+  <div class="pour"><img style="--soft:url(data:image/webp;base64,UklGRmICAABXRUJQVlA4WAoAAAAQAAAAHwAAEQAAQUxQSD8BAAABkGPbtmlba+9n27ZtI7Jt268Atm3bZqTINrOX8ts6F+38EkTEBLBgINlNmR2Rc9DpyodI+fVuxZWTNoRZeYWFuBkRpd+/XwZ0MQ2M3PLWIVk52Sm2/JjCr98/76PYqCAunZjW5dnGwrKeTl9eCheff72VC1NikAwbu3mcClSXkDbLbjRmICSvv3wZVkQELJl58Onrnh8XAmAyb49kJwg7dz0sGTIQuEL3P/9+qpFFAAAyFQViCAAQq27ukAsbADDqjH76/fPQlx2I4uWDugxAZJILitQTYGUSy7z98nycI4spKPZsebNRACzikhHraO4/vLNaGyTPCERsvvaYLUQJsJB9Umqgu5+ToRQHBopM3pfv+xURJUAsghLCnCyMGKgzB9x8GFWjBgAI6MSGPZuZwkAmh5GDLCMpiJEFw38JAFZQOCD8AAAAcAUAnQEqIAASAD5hKpBFpCKhmAwEAEAGBLOAX/bFcppG+AfqAVik4axWOTupOD/zbBLCgAD+/dIINKhLPSvaG72UVfUUVSPGDBfOfHQjjeT0BPb3Ig4C7/utxDfoyNpQoBmCb3tAz8fMAzpe45ej7Vr4S1dZmjdaxb4y04edsrf5/4v72b4h+Q/zEC6EZgrghIq15HvIFQEzV+bGoexuo+uoDI5s05d1YHHM7sfymsi4SireDaVDSirTj0CtPUpHw1rGGDSVDG6ytye4/P4hv5NWkZqq9J5BUIscQ9/y3mOKp7+2If/7awH88v5OR9+7372G+Tvtr8jHsAAA)" class="ribbon" src="assets/lak/kapka-puvodni.webp" alt=""></div>
   <fieldset class="shades js-only"><legend>Vyzkoušejte odstín</legend><label title="Přirozená růžová"><input aria-label="Přirozená růžová" checked="" name="lak" type="radio" value="puvodni"/><i style="--swatch:#d3abb4"></i></label>
 <label title="Tulipánová"><input aria-label="Tulipánová" name="lak" type="radio" value="ruze"/><i style="--swatch:#e096ae"></i></label>
 <label title="Malinová"><input aria-label="Malinová" name="lak" type="radio" value="malina"/><i style="--swatch:#a32669"></i></label>
@@ -46,7 +59,7 @@
 <section class="menu" id="cenik">
  <h2>Ceník</h2>
  <div class="nails">
-  <img src="assets/foto/bily.webp" srcset="assets/foto/bily-720.webp 720w, assets/foto/bily.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Růžová manikúra s bílou linkou" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAAAQBgCdASocACAAPmEiikUkIY39VCADAliAJ0yg80sjeFh3f5/BR8tpWEpBWYb9qFFRTRoino9GwAAA/v49DnA34kqfAHs6QFiPatyA5jDmw4ALgCXzkyGuHm/2owMlh/llPtJ+lh25JQcNGeVdtD7bPaUUasNMUbrWiZ4QaDeYJztlymT00D5PwDMepk4y4mZLJrBsbr5/TOtqt48wJNpJH5wkirCAIJ76Q1v8UyIEqz3aXfNygiIkTOuT0s3Z3Dv7X1tQca/EENAI7bp4HRyz5hCoUQOWUw9Ibh8crpRhUfe7dc7DNyMNJcCGAcR8IUBURdg3WEm+Ao0Sf0x92TNpcMs5GAlzu+4B1wAA)" src="assets/foto/bily.webp" srcset="assets/foto/bily-720.webp 720w, assets/foto/bily.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Růžová manikúra s bílou linkou" loading="lazy">
   <div class="care"><h3>Péče o ruce</h3>
      <div class="service"><div><h4>Manikúra</h4></div><b>450 <small>Kč</small></b></div>
      <div class="service"><div><h4>Manikúra + gel lak</h4></div><b>650 <small>Kč</small></b></div>
@@ -59,15 +72,15 @@
      <div class="service"><div><h4>Ošetření prstů u nohou</h4></div><b>300 <small>Kč</small></b></div>
      <div class="service"><div><h4>Ošetření prstů u nohou + gel lak</h4></div><b>450 <small>Kč</small></b></div>
    </div>
-  <img src="assets/foto/pedikura.webp" srcset="assets/foto/pedikura-720.webp 720w, assets/foto/pedikura.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Manikúra a pedikúra v jednom odstínu" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRkoBAABXRUJQVlA4ID4BAAAQBwCdASoaACAAPlUgjEUjoiEb9AA4BUSgCdMoR+MPyva5QD4XgrusWByKu0g5rbBm0s4zJfbJhMwHZ623iuh5AAD6/luaw0izGhuKRsHAejYGcl7VteYE1sPwh21eNRUS8Rm4PTbIV/utJ8E39D+d5fm7AnR4iKqFSIIYGZ/WKmnFX2vhhSVkPP83PgI4U03iUtFUHXiocF+BoN4tTP/TUw/gHpulGGDXwK69YtkgJixneN63y7at9/5LmIqu3L5WC2fg2eyMh/UpTnsZ6Ju5CX70UVNe1C3tIxZ4s8Nw/QmiCf58xmZwPkagPhxuh2AHUZhRtFIwHEvqQFEC9SC9ipwKgwSQP4rl9dwOw6zbGY3B68fYZisLvrLjlUddBxyb73ow4N447ORO7ZLfrd3g82EH0WnWWzPQSsuAAAA=)" src="assets/foto/pedikura.webp" srcset="assets/foto/pedikura-720.webp 720w, assets/foto/pedikura.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Manikúra a pedikúra v jednom odstínu" loading="lazy">
  </div>
  <div class="eyes">
-  <div><img src="assets/foto/oboci.webp" srcset="assets/foto/oboci-720.webp 720w, assets/foto/oboci.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Detail obočí" loading="lazy"><div class="care"><h3>Obočí</h3>
+  <div><img style="--soft:url(data:image/webp;base64,UklGRj4BAABXRUJQVlA4IDIBAAAwBwCdASogACAAPmEskkakIqGhKAgAgAwJQBOmUBegmwLEFyacJwEerdGOyiKmz7E86XCOAIZ9lgdQ7DV8MPyS+oAA/jRdEXjZXOUmMtrRG/GZLbjjUtV+823hW1l5HPZA2KiEwpjrKSklT9Z9M9RI/dQyVIA928KVM8hrMCS9UnW1nEJ+ZqncxZzvRlYqAeKluNJBO/aMy1jIGdk7rJ3S7zp43vAQpF7gPRia1XuYeNuanFilXgG31Cko1TmU9wQBq0+K5UfohOOVRwJqtiI41nZB1fPDjuK/cgyMfLB71mrq3NBQKwMqDSZvM9qHlxG2FRdJDCiQ6KhHKGf7DRmR7VaNNXuyxYxf42eyp4yt+Wdi7fkg8/dHe2TR0HvvHG1dieOxMFCRFiJt38CLzIiSwAA=)" src="assets/foto/oboci.webp" srcset="assets/foto/oboci-720.webp 720w, assets/foto/oboci.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Detail obočí" loading="lazy"><div class="care"><h3>Obočí</h3>
      <div class="service"><div><h4>Úprava obočí voskem</h4></div><b>290 <small>Kč</small></b></div>
      <div class="service"><div><h4>Úprava obočí + barvení</h4></div><b>490 <small>Kč</small></b></div>
      <div class="service"><div><h4>Laminace obočí + úprava + barvení</h4></div><b>790 <small>Kč</small></b></div>
    </div></div>
-  <div><img src="assets/foto/rasy.webp" srcset="assets/foto/rasy-720.webp 720w, assets/foto/rasy.webp 1290w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Detail řas" loading="lazy"><div class="care"><h3>Řasy</h3>
+  <div><img style="--soft:url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBQCdASogABMAPmEmj0UkIiEYBABABgSygE6ZsgGll1bpUF3y7BEhNcyamks4rylQSpuuAAD+/H2l92Ks0O9D9Pg5oYpzCbCmpmeRHsDqKC29xGQZ7ztP12I9Eb/v+QTx12fC0741/8sd7mbc9i5BtnkfwmqCWIAMEtVJidFhwfxFG9MTjh3PoeD9alctPwpk63S3Yv8jJrCaYYod1+oRaowsq5oHdSvI3jAA)" src="assets/foto/rasy.webp" srcset="assets/foto/rasy-720.webp 720w, assets/foto/rasy.webp 1290w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Detail řas" loading="lazy"><div class="care"><h3>Řasy</h3>
      <div class="service"><div><h4>Barvení řas</h4></div><b>300 <small>Kč</small></b></div>
      <div class="service"><div><h4>Lash lifting + barvení</h4></div><b>890 <small>Kč</small></b></div>
    </div></div>
@@ -78,7 +91,7 @@
      <div class="service"><div><h4>Brada</h4></div><b>100 <small>Kč</small></b></div>
      <div class="service"><div><h4>Podpaží</h4></div><b>200 <small>Kč</small></b></div>
    </div>
-  <img src="assets/foto/detail-oboci.webp" srcset="assets/foto/detail-oboci-720.webp 720w, assets/foto/detail-oboci.webp 1200w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Detail očí a obočí" loading="lazy">
+  <img style="--soft:url(data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAACQBgCdASogABwAPmEqkUYkIqGhKAqogAwJQBOmWg/E7EVGZh4FxvfX2o7uWiiHpiU+Mos7xXaI/dUfg8oAAP78NMUo6W/NYVq2SXn+cxrIr1Fs4ROH3HZj097pDEzkP2UTr0nRSuDMF6zyIVOh9Yti9WTqJD1YuXblvmNTERdaGBDfnijYLrzSzsTBAjaDMnnhECxNVHWg++EBUHyoccOg/KauPJtJKeg4eF0xMrtFYFRUNTkrJ3hWV1rwnIGmlVpD/8xR4tzF/2RMVVAsQl+0J4tEwRBCUn61HhBNyKb87GqswK2SYhprr/qpI5uJaEKMFNiyDG9jC2SjLG8UKir3dYAAAA==)" src="assets/foto/detail-oboci.webp" srcset="assets/foto/detail-oboci-720.webp 720w, assets/foto/detail-oboci.webp 1200w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Detail očí a obočí" loading="lazy">
   <div class="care"><h3>Permanentní make-up</h3>
      <div class="service"><div><h4>Obočí technikou ombré</h4></div><b>3 990 <small>Kč</small></b></div>
      <div class="service"><div><h4>Korekce obočí do 2 měsíců</h4> <strong class="uncertain">ověřujeme</strong></div><b>500 <small>Kč</small></b></div>
@@ -89,7 +102,7 @@
 </section>
 <section class="collection" id="ukazky">
  <h2>Na nehtech</h2>
- <img src="assets/foto/tulipany.webp" srcset="assets/foto/tulipany-720.webp 720w, assets/foto/tulipany.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Růžová manikúra s tulipány" loading="lazy"><img src="assets/foto/tecky.webp" srcset="assets/foto/tecky-720.webp 720w, assets/foto/tecky.webp 1032w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Drobné barevné tečky na světlém laku" loading="lazy"><img src="assets/foto/zelena.webp" srcset="assets/foto/zelena-720.webp 720w, assets/foto/zelena.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Tmavě zelená manikúra" loading="lazy"><img src="assets/foto/pastel.webp" srcset="assets/foto/pastel-720.webp 720w, assets/foto/pastel.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Pastelové barvy na nehtech" loading="lazy">
+ <img style="--soft:url(data:image/webp;base64,UklGRlgBAABXRUJQVlA4IEwBAADwBgCdASobACAAPl0mkEUjoiGYDAYAOAXEtgBYj5L8xWnlUBfgC2JyfBLdKUEeQoWcp2EFot1svseFaXeoFRhQAP72dXvIo/EvXz55wSNs/0Gg5aSI2Go7UqiP76T/+08taHZvD89eLIZHQ+i9ME8v/AcVpxou9Dk/ViQI95V50EnwaZz9ej3t45dxK1OyfgevfsShu5mfJ/x/z/i+7cFbr7k505DZfGcv0mf//mMu+X0eM2P3GJ9wHYYKeO+fqcYo6cbyT002gPUFMPxVl7HD9n+ck+kef3jj5a/T/n9jpRC6HNkcG+3GXC5j8a7+0uFHfBywSSmjImgpPZQ0JWIUjLWRroD7Wgm6Pb/y09nGtpHO23ung4uvnixurZ3OJNnXTwqR4zl44iHHLow4j9vdkF4DF05j+9kknj2AqK0BZwWT4vlyufZBrMAAAA==)" src="assets/foto/tulipany.webp" srcset="assets/foto/tulipany-720.webp 720w, assets/foto/tulipany.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Růžová manikúra s tulipány" loading="lazy"><img style="--soft:url(data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAABQBgCdASoaACAAPmEqkUYkIqGhKAqogAwJZACdM2fECeRDgAMe4fVaobJcj7Eu7KAqEwDI3a/PQWFHIAD++4h4hyf/h17bltUwepi/C+OFa9cLT12e972sgk777W9ZdTaUmNITRvTGuSyAGGGb4HxY9V6lqS44OvU9f+3CaegvLOswjDhbtqn7gMRB1z58gYesHtbaPa8BiIRF4WNlXrBE7LZ/yQJR2trY+tpVems1FZKlb6ky/G8fZEOQuqKveAz6PS25BWuuBv4jLVN0Dayir0GL0DHTS9K4yMGq6ulaKtM6WHL6RAfZ7bx2Bc5Cb6dFQ8fQcCvLk58oSBN9LMH8HzWAAA==)" src="assets/foto/tecky.webp" srcset="assets/foto/tecky-720.webp 720w, assets/foto/tecky.webp 1032w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Drobné barevné tečky na světlém laku" loading="lazy"><img style="--soft:url(data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAACwBgCdASogACAAPmEkj0UkIiEb+qwAQAYEsQBOmWpEFUAXbAEuGMqNVNI+XTDMs/yWJN6AjrYmWI9uDCFVOAD+/NabPSF/pYnOQfmJ7Z+J4JUPIf6T1bSaKwCuYDCMiog1P2snPfwQwbjWPuT8+Hq62u9TgISuyBP7s3FBmQH3a/Kpm7f+QR6FW3fmmdhqTwNU3wW0zFznBVIghWLfGqsQBUngJnTM6F/bapB7brArDZ0Em3wZs6katTZ/gzG4INkutFsruoSBkxXR9svpBriMhzKGD7UgrzDxr7UWHIDiOfVFafcqFd3p1LyVzaoyIR4AAA==)" src="assets/foto/zelena.webp" srcset="assets/foto/zelena-720.webp 720w, assets/foto/zelena.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Tmavě zelená manikúra" loading="lazy"><img style="--soft:url(data:image/webp;base64,UklGRjgBAABXRUJQVlA4ICwBAADwBQCdASogACAAPl0ijkUjoiEYBgA4BcSxAE6ZQZWyhemFK/VCnH9be6HmLE3/0JyKOeE/isP8oAD+/iloMFtKu2Gr1Z7QUpzq5UXdLBxt6yo1GltnsulFu58GvzwIRw5HsFBHqlyCRhHh9dlgJyNKxe6iv1RS9V+Q0YftwzJ+r6jxJUedbXc5NXLeTkaA/gHTTck2TAJP8iyMOQwbB9YanhJX8XgRiTEzXP5JiWvuPgXqlGTvTKaQ+RV8sl4rUyh7NhSuOVGjJ6m8VqpAy8DCip05iMJ0F6MjJc7YvtPX20f5JmwujzrZuoKUfaVWguTKqKu2reTWd+CCAmzffhJ60WyEY/celt74uVTOSq6ahmM6hhoDgTRKQzJmN5glf1VyLELxMsKM+8N2AAA=)" src="assets/foto/pastel.webp" srcset="assets/foto/pastel-720.webp 720w, assets/foto/pastel.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Pastelové barvy na nehtech" loading="lazy">
 </section>
 <section class="studio" id="kontakt">
  <div><h2>Na Harfě 916/9a</h2><p>190 00 Praha 9, Vysočany</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Na+Harf%C4%9B+916%2F9a%2C+190+00+Praha+9" target="_blank" rel="noopener noreferrer">Mapa a trasa</a></div>

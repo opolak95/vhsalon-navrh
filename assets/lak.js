@@ -82,9 +82,11 @@ function stopRotation() {
 selected.setAttribute('data-current','');
 shades.addEventListener('change',e => applyColour(e.target));
 for (const event of ['pointerdown','keydown','focusin']) shades.addEventListener(event,stopRotation);
-new IntersectionObserver(([entry]) => {
+const watcher = new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;
   schedule();
-},{threshold:.35}).observe(hand);
+},{threshold:.35});
+// Barvy se začnou střídat, až když je ruka stažená.
+one('.hand img').decode().catch(() => {}).then(() => watcher.observe(hand));
 document.addEventListener('visibilitychange',schedule);
 reduce.addEventListener('change',schedule);
