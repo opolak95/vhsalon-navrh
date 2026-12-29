@@ -1,0 +1,129 @@
+.halin{--pigment:#d3abb4;--ink:color-mix(in srgb,var(--pigment) 24%,#20151c);--paper:color-mix(in srgb,var(--pigment) 35%,#fffaf8);--end:color-mix(in srgb,var(--pigment) 15%,white);--weight:390}
+.halin .mast.at-top{background:transparent}
+.halin .mast.at-top .previous-tone{display:none}
+.halin h1,.halin h2,.halin h3{letter-spacing:-.061em}
+.polish{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:clamp(7rem,15svh,13rem);position:relative;isolation:isolate;overflow:clip;padding:calc(var(--bar) + 4.7svh) 4vw 6svh 56%}
+.portrait{display:contents}
+.hand{aspect-ratio:1080/1182;position:absolute;pointer-events:none;width:min(158svh,113vw);left:25%;top:calc(47% + var(--bar)*.5);transform:translate(-47%,-53%) rotate(9deg);z-index:2}
+.hand img:first-child{width:100%;height:100%}
+.hand .paint{position:absolute;top:27.072758%;left:33.333333%;width:25.925926%;height:50.761421%}
+.salon-name{position:relative;z-index:1}
+.salon-name p{margin-top:1.04em;font-size:clamp(1.16rem,1.52vw,2rem)}
+.salon-name h1{font-size:clamp(3.2rem,6.18vw,8.5rem);line-height:.98;font-weight:405}
+.colour{position:relative;width:min(100%,24rem)}
+.pour{position:absolute;width:min(61vw,95svh);left:-21vw;bottom:calc(100% - 6.4vw);aspect-ratio:1380/776;pointer-events:none;z-index:-1}
+.pour .ribbon{width:100%;inset:0}
+.shades{margin:0;display:grid;grid-template-columns:repeat(5,minmax(45px,1fr));gap:.5rem .3rem;min-width:0;width:min(100%,22rem)}
+.shades legend{font-weight:530;font-size:clamp(1.25rem,2.15vw,3.3rem);line-height:1.1;letter-spacing:-.04em;margin-bottom:1.2rem}
+.shades label{display:grid;place-items:center;position:relative;height:clamp(56px,4.8vw,80px);cursor:pointer}
+.shades input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+.shades i{pointer-events:none;display:block;width:72%;max-width:53px;height:83%;border-radius:48% 46% 34% 39%;background:radial-gradient(ellipse 4px 17px at 19% 34%,#ffffffcc,transparent),linear-gradient(110deg,#fffcfa42,transparent 58%,#2b031f59),var(--swatch);box-shadow:inset 0 0 0 1px #54213555;transform:rotate(8deg);transition:transform .18s}
+.shades input:checked+i{outline:2px solid currentColor;outline-offset:4px;transform:rotate(0)}
+.shades input:focus-visible+i{outline:5px double currentColor;outline-offset:5px}
+.shade-name{display:block;margin:1.12rem 0 .18rem;font-size:1.35rem;font-weight:650}
+.colour p{font-size:1.0625rem}
+.shades{width:100%}
+.shades legend{font-weight:550;margin-bottom:1.15rem}
+.menu{position:relative;padding:4.7vw var(--pad) 5vw;background:color-mix(in srgb,var(--pigment) 9%,#fffdfa)}
+.menu h2{font-size:clamp(4.5rem,8vw,10rem);margin-bottom:.37em}
+.nails,.eyes,.face{display:grid;align-items:center;gap:3.3vw 6vw}
+.nails{grid-template-columns:1fr 1fr}
+.nails img,.face img,.eyes img{width:100%;object-fit:cover}
+.nails img:first-child{width:100%;aspect-ratio:1.53;object-position:50% 81%}
+.nails img:last-child{width:100%;aspect-ratio:1.64;object-position:50% 99%}
+.care{min-width:0}
+.care h3{font-size:clamp(2.5rem,4.07vw,5.75rem);margin-bottom:.55em;font-weight:510}
+.service{font-weight:620;font-size:clamp(1.18rem,1.78vw,2.4rem);display:flex;align-items:baseline;justify-content:space-between;gap:.32em 1.15em;margin-top:.7em}
+.service h4{font-weight:460}
+.service b{font-size:1.12em;letter-spacing:-.036em}
+.service small{font-size:.77em}
+.eyes{grid-template-columns:1fr 1fr;align-items:start;margin-top:3.8vw}
+.eyes img{width:100%;height:17vw;margin-bottom:1.8vw}
+.eyes>div:first-child img{object-position:center 72%}
+.eyes>div:last-child img{object-position:center 45%}
+.face{grid-template-columns:29% 15% 46%;column-gap:5%;margin-top:4.2vw}
+.face img{height:100%;max-height:24vw;object-position:45% center}
+.collection{display:grid;grid-template-columns:34% 26% 40%;grid-template-rows:auto 21vw 21vw;position:relative}
+.collection h2{font-size:clamp(3rem,6.2vw,9rem);padding:3vw var(--pad);grid-column:1/-1}
+.collection img{width:100%;height:100%;object-fit:cover;min-height:0}
+.collection img:first-of-type{grid-column:3;grid-row:2/4}
+.collection img:nth-of-type(2){grid-column:1;grid-row:2/4}
+.collection img:nth-of-type(3){object-position:50% 30%}
+.studio{display:flex;justify-content:space-between;align-items:flex-start;gap:3rem;flex-wrap:wrap;padding:5.5vw var(--pad)}
+.studio>div{min-width:0;max-width:100%}.studio p{margin-top:1em}
+.studio h2,.studio h3{font-size:clamp(2.2rem,4vw,5.25rem)}
+@container root (width < 64rem){
+ .face{grid-template-columns:1fr 1fr}
+ .face img{grid-row:1/3;grid-column:2;max-height:46vw}
+ .service{font-size:1.18rem}
+}
+/* Nízké široké okno (běžný notebook): odstíny v jedné řadě a stuha přesně do mezery mezi adresou a nadpisem. */
+@media (min-width:1000px) and (min-aspect-ratio:7/5) and (max-height:1000px){
+ .polish{--mezera:calc(89svh - var(--bar) - 8.6vw - 13rem);--stuha:calc(var(--mezera)*2.1);gap:2rem}
+ .colour{width:min(100%,36rem)}
+ .shades{grid-template-columns:repeat(9,minmax(0,1fr))}
+ .pour{width:var(--stuha);left:calc(39.7svh - 31vw - var(--stuha)*.15);bottom:calc(100% - var(--stuha)*.05)}
+}
+@media (min-width:761px) and (max-aspect-ratio:6/5){
+ .polish{justify-content:center;gap:31vw}
+ .pour{width:69vw;left:-24vw}
+ .hand{width:111vw;top:auto;bottom:-10vw;transform:translate(-47%,0) rotate(9deg)}
+}
+@container root (width < 48rem){
+ .polish{padding:calc(var(--bar) + 1.8svh) var(--pad) 3.2svh;min-height:100svh;display:grid;grid-template-rows:auto minmax(min(69vw,28rem),1fr) auto;grid-template-columns:100%;gap:.6rem}
+ .portrait{position:relative;display:block;container-type:size;align-self:stretch}
+ .polish .hand{width:min(174vw,177cqh);top:54%;left:53%}
+ .salon-name h1{font-size:clamp(2.5rem,11.5vw,4.6rem)}
+ .salon-name p{margin-top:.45rem;font-size:1.08rem}
+ .hand{transform:translate(-49%,-53%) rotate(74deg);transform-origin:49% 53%}
+ .pour{width:min(69vw,28rem);left:auto;right:-14%;bottom:calc(100% - 2.45rem);transform:rotate(6deg)}
+ .colour{align-self:flex-start;padding:0;width:min(100%,24rem)}
+ .shades{gap:.4rem .3rem}
+ .shades legend{margin-bottom:.67rem;font-size:1.38rem}
+ .shades label{height:52px}
+ .shades i{width:min(70%,39px);height:44px}
+ .shade-name{margin-top:.8rem;font-size:1.2rem}
+ .menu{padding-block:2.5rem}
+ .menu h2{font-size:3.7rem}
+ .nails,.eyes,.face{display:flex;gap:1.58rem;flex-direction:column;align-items:stretch}
+ .nails img:first-child,.nails img:last-child{width:100%;aspect-ratio:1.65}
+ .nails img:last-child{order:2}
+ .nails .care:nth-child(3){order:3}
+ .care h3{font-size:clamp(2rem,9vw,3.5rem)}
+ .service{gap:.65em;font-size:1.16rem}
+ .eyes,.face{margin-top:1.8rem}
+ .eyes img,.face img{width:100%;height:48vw;margin-bottom:1.5rem}
+ .face img{margin:0}
+ .collection h2{font-size:2.85rem;padding-block:2rem}
+ .collection{grid-template-columns:55% 45%;grid-template-rows:auto 56vw 47vw}
+ .collection img:first-of-type,.collection img:nth-of-type(2){grid-area:auto}
+ .studio{padding:2.5rem var(--pad) 3.25rem;gap:1.4rem}
+}
+@container root (width < 24rem){
+ .service{display:block}
+ .service b{display:block;margin-top:.3em}
+ .colour .shades legend{font-size:1.12rem}
+ .shades{gap:.65rem .3rem}
+}
+@container root (width < 19rem){
+ .polish{gap:1rem}
+
+ .pour{display:none}
+ .shades{grid-template-columns:repeat(4,minmax(45px,1fr))}
+ .salon-name h1,.studio h2,.care h3{font-size:1.5rem}
+ .shades i{outline-offset:3px}
+ .menu h2{font-size:2.55rem}
+ .collection h2{font-size:10vw}
+}
+@media (max-width:365px){
+ .shades label{height:44px}
+ .shades i{height:38px;width:33px}
+ .shades{gap:.4rem .27rem}
+ .salon-name h1{font-size:2.33rem}
+ .salon-name p{font-size:1rem}
+ .colour p{font-size:1rem}
+ .shade-name{font-size:1.07rem}
+ .pour{width:66vw;right:-12%;bottom:calc(100% - 2rem)}
+}
+@media(min-width:761px){.halin .mast nav{margin-left:auto;margin-right:2vw}}
+@media(max-width:365px){.polish .hand{left:55%}}

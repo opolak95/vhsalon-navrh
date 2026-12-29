@@ -1,0 +1,132 @@
+:root{--ink:#fafafa;--paper:#070707;--red:#ec492e;--pad:4vw}
+body{overflow-wrap:anywhere}
+.mast{transition:background .25s}
+.mast.at-top{background:linear-gradient(#050505d9,transparent)}
+/* Logo je malé v hlavičce a jednou větší u adresy. Úvod nese velký nápis s knírem z loga. */
+.marks{display:flex;align-items:center;gap:clamp(.8rem,1.4vw,1.8rem)}
+.face{height:calc(var(--bar)*.66);aspect-ratio:700/377;background:url(loga/vlasta.svg) center/contain no-repeat}
+.logo{display:block;width:clamp(9.5rem,15vw,20rem);height:auto;margin-bottom:clamp(1.8rem,3vw,4rem)}
+.btn{border-radius:0}
+.btn:hover{background:#ccc;color:#000}
+
+/* Úvod: dvě vrstvy jednoho záběru, salon za nimi se pomalu posouvá proti lidem */
+.wall{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;height:min(56.25vw,100svh);min-height:34rem;overflow:hidden}
+.shot{position:absolute;inset:0;z-index:-1}
+.shot::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(transparent 62%,#070707d9 86%,#070707)}
+.shot::after{content:"";position:absolute;inset:-200px;z-index:1;background:url(foto/reportaz-zrno.webp);animation:grain .7s steps(1) infinite}
+.shot img{position:absolute;max-width:none;transition:translate .8s ease-out}
+.room{width:100%;height:100%;object-fit:cover;object-position:50% 30%;translate:calc(var(--x,0)*-18px);animation:room 14s ease-in-out infinite alternate}
+.men{top:7.5%;left:45%;height:min(82%,111% - 16vw);width:auto;translate:calc(var(--x,0)*14px);animation:men 14s ease-in-out infinite alternate}
+@keyframes room{from{transform:scale(1.08) translateX(2%)}to{transform:scale(1.08) translateX(-2%)}}
+@keyframes men{from{transform:translateX(-.7vw)}to{transform:translateX(.7vw)}}
+@keyframes grain{20%{transform:translate(-90px,50px)}40%{transform:translate(70px,-110px)}60%{transform:translate(-40px,-60px)}80%{transform:translate(120px,90px)}}
+.location{padding:0 var(--pad) 1.6vw;max-width:46%;display:grid;justify-items:start;gap:.4em;font-size:clamp(1.0625rem,1.6vw,2.4rem);line-height:1.3;font-weight:560;letter-spacing:-.015em}
+.location a:hover{text-decoration:underline;text-underline-offset:.36em}
+.location .today{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.36em;text-decoration-thickness:2px}
+h1{display:flex;align-items:center;gap:1.5vw;padding:0 var(--pad) 2.6vw}
+h1 svg{flex:441;min-width:0;fill:currentColor;font:900 100px Sofia,sans-serif;letter-spacing:0;overflow:visible}
+h1 svg:last-child{flex-grow:253}
+h1 img{flex:62;min-width:0;height:auto}
+
+.services{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2rem;padding:4.5vw var(--pad) 6vw}
+.services div{display:flex;flex-direction:column-reverse;justify-content:end;gap:.8rem}
+.services b{font-size:clamp(2.2rem,6vw,9rem);letter-spacing:-.055em;line-height:.9}
+.services small{font-size:.45em}
+.services span{display:grid;gap:.15rem;color:#bbb}
+.services strong{color:white;font-weight:600}
+
+/* Kontaktní arch: bílý papír, černý film s perforací, výběr červenou tužkou */
+.cuts{--row:24vw;background:#f1f1f1;color:#070707;padding-block:6vw}
+.cuts h2{margin:0 var(--pad) 3vw}
+.reel{overflow:clip}
+.reel+.reel{margin-top:2.4vw}
+.film{
+ --hole:calc(var(--row)*.052);
+ display:flex;gap:calc(var(--row)*.035);width:max-content;padding:calc(var(--hole)*2.2) calc(var(--row)*.035);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Crect x='3' width='14' height='10' rx='2' fill='%23f1f1f1'/%3E%3C/svg%3E") 0 calc(var(--hole)*.6)/calc(var(--hole)*2) var(--hole) repeat-x,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Crect x='3' width='14' height='10' rx='2' fill='%23f1f1f1'/%3E%3C/svg%3E") 0 calc(100% - var(--hole)*.6)/calc(var(--hole)*2) var(--hole) repeat-x,#070707;
+}
+.film img{height:var(--row);width:auto;max-width:none}
+.small{--row:15.5vw}
+.pick{position:relative}
+.pick svg{position:absolute;inset:0;overflow:visible;fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
+.pick path{stroke-dasharray:1 1.1;transition:stroke-dashoffset 1.1s .25s ease-in-out}
+.pick.waiting path{stroke-dashoffset:1.02}
+
+.visit{display:grid;grid-template-columns:1fr 1fr}
+.evening{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.info{align-self:center;padding:6vw var(--pad) 5vw 5vw}
+.info h2{font-size:clamp(2.4rem,5vw,8rem)}
+.info h3{font-size:clamp(1.5rem,2.1vw,3.4rem);letter-spacing:-.035em;margin-top:2.6vw}
+.info>p{margin-top:1.1em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.3em 2em;margin:.8em 0 0}
+dd{margin:0}
+.reach{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.4vw;margin-top:3vw}
+.reach .phone{font-size:clamp(1.7rem,2.5vw,4rem);letter-spacing:-.04em;font-weight:660}
+.info .more{flex-direction:row;gap:0 1.3em;margin-top:1.2vw}
+
+@media(max-width:60rem){
+ .services strong{max-width:14em}
+ .visit{grid-template-columns:minmax(0,1fr)}
+ .evening{height:62vw}
+ .info{padding:3rem var(--pad)}
+ .info h3{margin-top:2rem}
+ .reach{margin-top:2rem}
+}
+@media(max-width:44rem){
+ :root{--pad:5vw}
+ .wall{height:auto;min-height:0}
+ .shot{position:relative;order:-2;height:calc(var(--bar) + 92vw);overflow:hidden}
+ .room{object-position:42% 50%}
+ .men{top:calc(var(--bar) + 1vw);height:92vw;left:17vw}
+ h1{order:-1;display:grid;gap:3.2vw;margin-top:-9vw;padding-bottom:0}
+ h1 img{display:none}
+ .location{max-width:none;padding-block:1.4rem .6rem}
+ .services{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-block:2.6rem 3.4rem}
+ .services div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem}
+ .services b{grid-column:2;grid-row:1}
+ .cuts{--row:52vw;padding-block:3rem}
+ .cuts h2{margin-bottom:1.6rem}
+ .small{--row:34vw}
+ .reel+.reel{margin-top:5vw}
+ .evening{height:80vw}
+ .reach .phone,.btn{white-space:normal}
+}
+@container root (width < 60rem){
+ .mast .long,.mast nav a:not(:first-child){display:none}
+ .mast nav{margin-left:auto}
+ footer{flex-wrap:wrap}
+}
+@container root (width < 36rem){
+ .mast nav{display:none}
+ .mast .actions{margin-left:auto}
+ .mast .btn{white-space:nowrap}
+ .marks{gap:.7rem}
+ .mast .phone span{display:none}
+ .mast .phone svg{display:block}
+ .mast .brand{font-size:1.32rem}
+ .mast .btn{padding-inline:.65em}
+}
+@container root (width < 23rem){
+ .face{display:none}
+ .mast{display:flex;gap:0}
+ .mast .brand{font-size:1.22rem}
+ .services b{font-size:1.65rem}
+}
+@container root (width < 19rem){
+ .mast{position:absolute;display:flex;flex-wrap:wrap;height:auto;padding-block:.3rem}
+ .mast .brand{font-size:1rem}
+ .mast .btn{font-size:.77rem}
+ .mast .actions{margin-left:auto;max-width:100%}
+ .mast .btn{min-width:0}
+ .mast .phone{flex:none}
+ .reach .btn{padding-inline:.5em}
+ .services{grid-template-columns:minmax(0,1fr)}
+ .services b{font-size:1.6rem}
+ .services div{display:flex;align-items:start}
+ .info dl{grid-template-columns:1fr}
+ .info dd{margin-bottom:.5em}
+ dl{gap:.4em 1em}
+ footer .brand{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.reel{overflow-x:auto}}
