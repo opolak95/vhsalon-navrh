@@ -2,6 +2,9 @@
 const one = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+// Ozdoby kolem nápisů počkají na písmo, nejdéle tři vteřiny. Dřív než po načtení stylů o písmu prohlížeč neví.
+Promise.race([document.fonts.load('900 1em Sofia'), new Promise(done => setTimeout(done, 3000))]).catch(() => {})
+  .then(() => document.documentElement.classList.add('lettered'));
 
 // Reserve the layout, but leave the second and later photographs off the critical path.
 function watchPhotographs() {

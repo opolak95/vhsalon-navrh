@@ -4,9 +4,6 @@
 <meta charset="utf-8"/>
 <script id="nacitani">
 document.documentElement.classList.add('js');
-// Ozdoby kolem nápisů počkají na písmo, nejdéle tři vteřiny.
-Promise.race([document.fonts.load('900 1em Sofia'), new Promise(done => setTimeout(done, 3000))]).catch(() => {})
-  .then(() => document.documentElement.classList.add('lettered'));
 for (const type of ['load', 'error']) document.addEventListener(type, async ({target: image}) => {
   if (image.tagName !== 'IMG' || image.classList.contains('here')) return;
   const soft = image.style.getPropertyValue('--soft');
