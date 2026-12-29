@@ -10,12 +10,13 @@
   <meta name="claude:search" content="Návrh webu VH Salon: krátký rozcestník s holičským sloupem a stránky Beauty By Halin, Barbershop Vlasta jako černobílá reportáž a Barbershop 7 se zamlženou výlohou. Ceny, adresy a rezervace.">
 <meta content="Beauty By Halin a Barbershop Vlasta na Harfě v Praze 9, Barbershop 7 v OC Lihovar v Říčanech. Ceny, otevírací doba, adresa a rezervace." name="description"/>
  <link rel="icon" href="assets/znak.svg" type="image/svg+xml">
- <link rel="stylesheet" href="assets/pisma.css">
+ <link rel="preload" href="assets/pisma/sofia.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="assets/salon.css">
  <link rel="stylesheet" href="assets/hub.css">
  <script src="assets/salon.js" defer></script>
  <script src="assets/film/manifest.js" defer></script>
  <script src="assets/uvod.js" defer></script>
+ <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*.html*","relative_to":"document"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="hub" id="nahoru">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -40,21 +41,21 @@
 <section class="salons" id="kontakt">
  <h2>Ceny a kontakty</h2>
  <article class="salon shop">
-  <div class="look" aria-hidden="true"><img width="1092" height="1440" src="assets/foto/lihovar.webp" alt="" loading="lazy"></div>
+  <div class="look" aria-hidden="true"><img width="1092" height="1440" src="assets/foto/lihovar.webp" srcset="assets/foto/lihovar-720.webp 720w, assets/foto/lihovar.webp 1092w" sizes="(width &lt; 761px) 51vw, 29vw" alt="" loading="lazy"></div>
   <h3><a href="barbershop7.html">Barbershop 7</a></h3>
   <div class="money"><p><span>Střih</span> <b>500 Kč</b></p><p><span>Úprava vousů</span> <b>350 Kč</b></p></div>
   <div class="find"><p>OC Lihovar, Barákova 237/8, Říčany</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=OC+Lihovar%2C+Bar%C3%A1kova+237%2F8%2C+%C5%98%C3%AD%C4%8Dany" target="_blank" rel="noopener noreferrer">Mapa</a><a class="phone" href="tel:+420722715377">+420 722 715 377</a></div>
   <div class="book"><a class="btn" href="https://noona.app/cs/barbershopricany7" target="_blank" rel="noopener noreferrer">Rezervovat online</a><a class="btn more-of" href="barbershop7.html">Ceník a ukázky</a></div>
  </article>
  <article class="salon blush">
-  <div class="look" aria-hidden="true"><img width="1080" height="1182" src="assets/lak/ruka.webp" alt="" loading="lazy"></div>
+  <div class="look" aria-hidden="true"><img width="1080" height="1182" src="assets/lak/ruka.webp" srcset="assets/lak/ruka-720.webp 720w, assets/lak/ruka.webp 1199w" sizes="(width &lt; 761px) 63vw, 36vw" alt="" loading="lazy"></div>
   <h3><a href="beautybyhalin.html">Beauty By Halin</a></h3>
   <div class="money"><p><span>Manikúra</span> <b>450 Kč</b></p><p><span>Manikúra + gel lak</span> <b>650 Kč</b></p></div>
   <div class="find"><p>Na Harfě 916/9a, Praha 9</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Na+Harf%C4%9B+916%2F9a%2C+190+00+Praha+9" target="_blank" rel="noopener noreferrer">Mapa</a><span class="only">Objednání jen telefonem</span></div>
   <div class="book"><a class="btn" href="tel:+420776189256">Zavolat 776 189 256</a><a class="btn more-of" href="beautybyhalin.html">Ceník a ukázky</a></div>
  </article>
  <article class="salon night">
-  <div class="look" aria-hidden="true"><img width="1080" height="810" src="assets/foto/salon.webp" alt="" loading="lazy"></div>
+  <div class="look" aria-hidden="true"><img width="1080" height="810" src="assets/foto/salon.webp" srcset="assets/foto/salon-720.webp 720w, assets/foto/salon.webp 1080w" sizes="(width &lt; 761px) 82vw, 51vw" alt="" loading="lazy"></div>
   <h3><a href="vlastabarbershop.html">Barbershop Vlasta</a></h3>
   <div class="money"><p><span>Střih</span> <b>450 Kč</b></p><p><span>Úprava vousů</span> <b>250 Kč</b></p></div>
   <div class="find"><p>Na Harfě 916/9a, Praha 9</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Na+Harf%C4%9B+916%2F9a%2C+190+00+Praha+9" target="_blank" rel="noopener noreferrer">Mapa</a><a class="phone" href="tel:+420773989733">+420 773 989 733</a></div>

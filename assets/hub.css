@@ -1,4 +1,4 @@
-.hub{--paper:#b8c4c9;--ink:#132333}
+.hub{--paper:#b8c5c9;--ink:#132333}
 .film{position:relative}
 .stage{position:sticky;top:0;min-height:100svh;display:flex;justify-content:center;flex-direction:column;padding:var(--bar) 0 4vh;isolation:isolate;overflow:clip}
 .reel{position:absolute;inset:var(--bar) 0 0 0;z-index:-1;pointer-events:none}

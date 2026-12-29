@@ -185,9 +185,10 @@ function footage() {
       return [best, decoded.get(best)];
     },
     async warm() {
-      let next = 0;
+      // Nejdřív každý čtvrtý snímek, aby bylo co promítat i při rychlém posunu, potom zbytek.
+      const order = Array.from({length: format.shots}, (_, i) => i).sort((a, b) => !!(a % 4) - !!(b % 4) || a - b);
       await Promise.all(Array.from({length: 4}, async () => {
-        while (active && next < format.shots) await file(next++).catch(() => {});
+        while (active && order.length) await file(order.shift()).catch(() => {});
       }));
     },
     stop() {
@@ -377,7 +378,10 @@ async function reset(keepPosition=false){
   }
   ready=true;
   schedule();
-  if (!navigator.connection?.saveData) current.warm();
+  if (navigator.connection?.saveData) return;
+  // Zásoba snímků nesmí brzdit načtení samotné stránky.
+  if (document.readyState === 'complete') current.warm();
+  else addEventListener('load', () => current.warm(), {once: true});
 }
 function resize(){
   if (layoutFrame) return;

@@ -1,3 +1,6 @@
+@font-face{font-family:Sofia;font-weight:400 900;font-display:swap;src:url(pisma/sofia.woff2) format("woff2")}
+@font-face{font-family:Zilla;font-weight:600;font-display:swap;src:url(pisma/zilla.woff2) format("woff2")}
+@font-face{font-family:Fira;font-weight:600;font-display:swap;src:url(pisma/fira.woff2) format("woff2")}
 *{box-sizing:border-box}
 :root{--pad:clamp(1.25rem,5.5vw,7.5rem);--bar:clamp(4.5rem,6.1vw,6.5rem);--ink:#172532;--paper:#f6f5f0;--title:Sofia,sans-serif;--weight:660;scroll-padding-top:var(--bar)}
 body,h1,h2,h3,h4,p,fieldset,figure{margin:0}

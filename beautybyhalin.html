@@ -9,11 +9,12 @@
 <title>Beauty By Halin – nehty, obočí, řasy a permanentní make-up, Praha 9</title>
 <meta content="Manikúra, pedikúra, úprava a laminace obočí, lash lifting, depilace a permanentní make-up na adrese Na Harfě 916/9a, Praha 9. Ceník a kontakt." name="description"/>
  <link rel="icon" href="assets/znak.svg" type="image/svg+xml">
- <link rel="stylesheet" href="assets/pisma.css">
+ <link rel="preload" href="assets/pisma/sofia.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="assets/salon.css">
  <link rel="stylesheet" href="assets/halin.css">
  <script src="assets/salon.js" defer></script>
  <script src="assets/lak.js" defer></script>
+ <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*.html*","relative_to":"document"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="halin" id="nahoru">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -25,7 +26,7 @@
 <main id="obsah">
 <section class="polish" id="zkouska">
  <div class="salon-name"><h1>Beauty By Halin</h1><p>Na Harfě 916/9a, Praha 9</p></div>
- <div class="portrait"><div class="hand"><img src="assets/lak/ruka.webp" alt="Manikúra na oválných nehtech od Halin" fetchpriority="high"></div></div>
+ <div class="portrait"><div class="hand"><img src="assets/lak/ruka.webp" srcset="assets/lak/ruka-720.webp 720w, assets/lak/ruka.webp 1199w" sizes="(width &lt; 761px) 175vw, 111vw" alt="Manikúra na oválných nehtech od Halin" fetchpriority="high"></div></div>
  <div class="colour">
   <div class="pour"><img class="ribbon" src="assets/lak/kapka-puvodni.webp" alt=""></div>
   <fieldset class="shades js-only"><legend>Vyzkoušejte odstín</legend><label title="Přirozená růžová"><input aria-label="Přirozená růžová" checked="" name="lak" type="radio" value="puvodni"/><i style="--swatch:#d3abb4"></i></label>
@@ -45,7 +46,7 @@
 <section class="menu" id="cenik">
  <h2>Ceník</h2>
  <div class="nails">
-  <img src="assets/foto/bily.webp" alt="Růžová manikúra s bílou linkou" loading="lazy">
+  <img src="assets/foto/bily.webp" srcset="assets/foto/bily-720.webp 720w, assets/foto/bily.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Růžová manikúra s bílou linkou" loading="lazy">
   <div class="care"><h3>Péče o ruce</h3>
      <div class="service"><div><h4>Manikúra</h4></div><b>450 <small>Kč</small></b></div>
      <div class="service"><div><h4>Manikúra + gel lak</h4></div><b>650 <small>Kč</small></b></div>
@@ -58,15 +59,15 @@
      <div class="service"><div><h4>Ošetření prstů u nohou</h4></div><b>300 <small>Kč</small></b></div>
      <div class="service"><div><h4>Ošetření prstů u nohou + gel lak</h4></div><b>450 <small>Kč</small></b></div>
    </div>
-  <img src="assets/foto/pedikura.webp" alt="Manikúra a pedikúra v jednom odstínu" loading="lazy">
+  <img src="assets/foto/pedikura.webp" srcset="assets/foto/pedikura-720.webp 720w, assets/foto/pedikura.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Manikúra a pedikúra v jednom odstínu" loading="lazy">
  </div>
  <div class="eyes">
-  <div><img src="assets/foto/oboci.webp" alt="Detail obočí" loading="lazy"><div class="care"><h3>Obočí</h3>
+  <div><img src="assets/foto/oboci.webp" srcset="assets/foto/oboci-720.webp 720w, assets/foto/oboci.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Detail obočí" loading="lazy"><div class="care"><h3>Obočí</h3>
      <div class="service"><div><h4>Úprava obočí voskem</h4></div><b>290 <small>Kč</small></b></div>
      <div class="service"><div><h4>Úprava obočí + barvení</h4></div><b>490 <small>Kč</small></b></div>
      <div class="service"><div><h4>Laminace obočí + úprava + barvení</h4></div><b>790 <small>Kč</small></b></div>
    </div></div>
-  <div><img src="assets/foto/rasy.webp" alt="Detail řas" loading="lazy"><div class="care"><h3>Řasy</h3>
+  <div><img src="assets/foto/rasy.webp" srcset="assets/foto/rasy-720.webp 720w, assets/foto/rasy.webp 1290w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Detail řas" loading="lazy"><div class="care"><h3>Řasy</h3>
      <div class="service"><div><h4>Barvení řas</h4></div><b>300 <small>Kč</small></b></div>
      <div class="service"><div><h4>Lash lifting + barvení</h4></div><b>890 <small>Kč</small></b></div>
    </div></div>
@@ -77,7 +78,7 @@
      <div class="service"><div><h4>Brada</h4></div><b>100 <small>Kč</small></b></div>
      <div class="service"><div><h4>Podpaží</h4></div><b>200 <small>Kč</small></b></div>
    </div>
-  <img src="assets/foto/detail-oboci.webp" alt="Detail očí a obočí" loading="lazy">
+  <img src="assets/foto/detail-oboci.webp" srcset="assets/foto/detail-oboci-720.webp 720w, assets/foto/detail-oboci.webp 1200w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Detail očí a obočí" loading="lazy">
   <div class="care"><h3>Permanentní make-up</h3>
      <div class="service"><div><h4>Obočí technikou ombré</h4></div><b>3 990 <small>Kč</small></b></div>
      <div class="service"><div><h4>Korekce obočí do 2 měsíců</h4> <strong class="uncertain">ověřujeme</strong></div><b>500 <small>Kč</small></b></div>
@@ -88,7 +89,7 @@
 </section>
 <section class="collection" id="ukazky">
  <h2>Na nehtech</h2>
- <img src="assets/foto/tulipany.webp" alt="Růžová manikúra s tulipány" loading="lazy"><img src="assets/foto/tecky.webp" alt="Drobné barevné tečky na světlém laku" loading="lazy"><img src="assets/foto/zelena.webp" alt="Tmavě zelená manikúra" loading="lazy"><img src="assets/foto/pastel.webp" alt="Pastelové barvy na nehtech" loading="lazy">
+ <img src="assets/foto/tulipany.webp" srcset="assets/foto/tulipany-720.webp 720w, assets/foto/tulipany.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Růžová manikúra s tulipány" loading="lazy"><img src="assets/foto/tecky.webp" srcset="assets/foto/tecky-720.webp 720w, assets/foto/tecky.webp 1032w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Drobné barevné tečky na světlém laku" loading="lazy"><img src="assets/foto/zelena.webp" srcset="assets/foto/zelena-720.webp 720w, assets/foto/zelena.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Tmavě zelená manikúra" loading="lazy"><img src="assets/foto/pastel.webp" srcset="assets/foto/pastel-720.webp 720w, assets/foto/pastel.webp 1080w" sizes="(width &lt; 761px) 90vw, 44vw" alt="Pastelové barvy na nehtech" loading="lazy">
 </section>
 <section class="studio" id="kontakt">
  <div><h2>Na Harfě 916/9a</h2><p>190 00 Praha 9, Vysočany</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Na+Harf%C4%9B+916%2F9a%2C+190+00+Praha+9" target="_blank" rel="noopener noreferrer">Mapa a trasa</a></div>

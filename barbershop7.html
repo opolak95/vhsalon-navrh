@@ -9,11 +9,14 @@
 <title>Barbershop 7 – pánské střihy a úprava vousů, OC Lihovar v Říčanech</title>
 <meta content="Pánský střih a úprava vousů s horkým ručníkem v přízemí OC Lihovar v Říčanech. Ceník, adresa a online rezervace." name="description"/>
  <link rel="icon" href="assets/znak.svg" type="image/svg+xml">
- <link rel="stylesheet" href="assets/pisma.css">
+ <link rel="preload" href="assets/pisma/sofia.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/pisma/zilla.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/foto/mlha.webp" as="image">
  <link rel="stylesheet" href="assets/salon.css">
  <link rel="stylesheet" href="assets/b7.css">
  <script src="assets/salon.js" defer></script>
  <script src="assets/para.js" defer></script>
+ <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*.html*","relative_to":"document"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="b7" id="nahoru">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -30,7 +33,7 @@
   <img class="man" src="assets/loga/b7-tisk.svg" width="2110" height="2400" alt="">
  </div>
  <div class="window">
-  <img width="1092" height="1440" src="assets/foto/lihovar.webp" alt="Řada holičských křesel a vzorovaná podlaha Barbershopu 7 v Říčanech" fetchpriority="high">
+  <img width="1092" height="1440" src="assets/foto/lihovar.webp" srcset="assets/foto/lihovar-720.webp 720w, assets/foto/lihovar.webp 1092w" sizes="(width &lt; 761px) 161vw, 107vw" alt="Řada holičských křesel a vzorovaná podlaha Barbershopu 7 v Říčanech" fetchpriority="high">
   <canvas aria-hidden="true" hidden></canvas>
  </div>
 </section>
@@ -46,7 +49,7 @@
 </section>
 <section class="work" id="ukazky">
  <h2>Z našich křesel</h2>
- <div class="crops"><i class="team"><img width="1080" height="1440" src="assets/foto/parta.webp" alt="Tři holiči při práci u zrcadel Barbershopu 7" loading="lazy"></i><i class="slick"><img width="640" height="1136" src="assets/foto/britva.webp" alt="Dozadu uhlazený střih s vyholeným bokem" loading="lazy"></i><i class="curls"><img width="640" height="1136" src="assets/foto/kudrny.webp" alt="Delší kudrnaté vlasy a upravené vousy" loading="lazy"></i><i class="line"><img width="640" height="1136" src="assets/foto/krivka.webp" alt="Vyholená linka v krátkých vlasech" loading="lazy"></i></div>
+ <div class="crops"><i class="team"><img width="1080" height="1440" src="assets/foto/parta.webp" srcset="assets/foto/parta-720.webp 720w, assets/foto/parta.webp 1080w" sizes="(width &lt; 761px) 96vw, 44vw" alt="Tři holiči při práci u zrcadel Barbershopu 7" loading="lazy"></i><i class="slick"><img width="640" height="1136" src="assets/foto/britva.webp" alt="Dozadu uhlazený střih s vyholeným bokem" loading="lazy"></i><i class="curls"><img width="640" height="1136" src="assets/foto/kudrny.webp" srcset="assets/foto/kudrny-720.webp 720w, assets/foto/kudrny.webp 941w" sizes="(width &lt; 761px) 40vw, 26vw" alt="Delší kudrnaté vlasy a upravené vousy" loading="lazy"></i><i class="line"><img width="640" height="1136" src="assets/foto/krivka.webp" srcset="assets/foto/krivka-720.webp 720w, assets/foto/krivka.webp 941w" sizes="(width &lt; 761px) 33vw, 20vw" alt="Vyholená linka v krátkých vlasech" loading="lazy"></i></div>
 </section>
 <section class="route" id="kontakt">
  <img width="2400" height="1350" class="ribbon turn" src="assets/film/pruh-b7.webp" alt="" loading="lazy">
